@@ -37,7 +37,9 @@ Old names (`--brand-primary`, `--text-muted`, `--bg-surface`…) still work and 
 - **Depth:** panels are separated by tone and a 1px line, not shadows. Only menus, modals and toasts float.
 - **Labels:** sentence case. No uppercase micro-labels, no letter-spaced eyebrows.
 - **Motion:** one soft rise when a page opens (≤520ms, ease-out), a crossfade between pages, 140–220ms state changes. All of it switches off under "reduce motion".
-- **Logo:** `assets/brand/hmc-mark.svg` (light) and `hmc-mark-dark.svg`. The originals are in `assets/legacy/`.
+- **Logo:** the committee's own badge (`assets/hmc-logo.png` / `.jpg`), always shown whole on its white disc.
+- **Login background:** `assets/media/login-ambient.*`, a 12-second loop of window-blind light on a wall (rendered for this project, ~115 KB). It sits behind a solid sign-in card, is muted, never shows under "reduce motion", and is swapped for its still poster on slow data-saver connections.
+- **Theme switch:** a 1-second "blinds" reveal of the new theme (View Transitions API), echoing the login video. Browsers without support switch instantly.
 
 ## Rules for future changes (people and AI tools)
 

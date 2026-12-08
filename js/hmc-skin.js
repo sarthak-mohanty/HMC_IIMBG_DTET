@@ -59,8 +59,34 @@
   let t = null;
   const schedule = () => { clearTimeout(t); t = setTimeout(markNow, 120); };
 
+  // 4. Login ambient video: fade in once it actually plays; rest on the poster
+  //    for reduced motion or data-saver connections.
+  function ambient() {
+    const v = document.querySelector('.login-ambient');
+    if (!v) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) { v.removeAttribute('autoplay'); v.pause(); v.classList.add('is-playing'); return; }
+    const on = () => v.classList.add('is-playing');
+    if (!v.paused && v.readyState > 2) on(); else v.addEventListener('playing', on, { once: true });
+    v.play && v.play().catch(() => on());
+  }
+
+  // 5. Theme switch: a one-second "blinds" reveal of the new theme.
+  //    We only wrap the existing toggle buttons; their own handlers still do the switching.
+  const TOGGLES = '#sidebar-theme-toggle, #theme-toggle-btn';
+  let passing = false;
+  window.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest(TOGGLES);
+    if (!btn || passing || reduce || !document.startViewTransition) return;
+    e.stopPropagation(); e.preventDefault();
+    const goingDark = root.getAttribute('data-theme') !== 'dark';
+    root.classList.add('hmc-theme-vt', goingDark ? 'hmc-to-dark' : 'hmc-to-light');
+    const vt = document.startViewTransition(() => { passing = true; btn.click(); passing = false; });
+    vt.finished.finally(() => root.classList.remove('hmc-theme-vt', 'hmc-to-dark', 'hmc-to-light'));
+  }, true);
+
   function start() {
-    enter(); greet(); markNow();
+    enter(); greet(); markNow(); ambient();
     new MutationObserver(() => { greet(); schedule(); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
