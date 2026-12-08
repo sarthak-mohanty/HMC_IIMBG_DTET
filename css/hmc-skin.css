@@ -903,3 +903,4 @@ html:not([data-theme]) ::selection { background: #9BE05A; color: #161816; }
 :root[data-theme] .dept-icon-box svg { stroke: currentColor !important; }
 :root[data-theme] .modal-footer { background: transparent !important; border-top: 1px solid var(--line) !important; }
 :root[data-theme] .modal-header { border-color: var(--line) !important; }
+:root[data-theme] .notice-search-box { flex: 1 1 320px; min-width: 260px; }
