@@ -56,7 +56,7 @@
     }
     .modal-backdrop.active { opacity: 1; pointer-events: auto; }
     .modal-container {
-      background: var(--bg-surface, #12131c);
+      background: var(--bg-surface, var(--bg-surface));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl, 16px);
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
@@ -68,6 +68,8 @@
       gap: var(--sp-4);
     }
   </style>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -245,7 +247,7 @@
               <button class="btn btn-sm btn-secondary" onclick="openPasswordModal('${w.uid}', '${escapeHtml(w.email)}', '${escapeHtml(w.name||'').replace(/'/g,"\\'")}')" style="font-weight:700">
                 Change Password
               </button>
-              <button class="btn btn-sm btn-danger" onclick="handleDeleteWorker('${w.uid}', '${escapeHtml(w.email)}', '${escapeHtml(w.name||'').replace(/'/g,"\\'")}')" style="font-weight:700; background:rgba(239,68,68,0.15); color:var(--brand-danger); border-color:rgba(239,68,68,0.3)">
+              <button class="btn btn-sm btn-danger" onclick="handleDeleteWorker('${w.uid}', '${escapeHtml(w.email)}', '${escapeHtml(w.name||'').replace(/'/g,"\\'")}')" style="font-weight:700; background:color-mix(in srgb, var(--brand-danger) 15%, transparent); color:var(--brand-danger); border-color:color-mix(in srgb, var(--brand-danger) 30%, transparent)">
                 Revoke Account
               </button>
             </div>

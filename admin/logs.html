@@ -62,30 +62,32 @@
     .logs-table td {
       padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); vertical-align: top;
     }
-    .logs-table tr:hover { background: rgba(124, 58, 237, 0.04); }
+    .logs-table tr:hover { background: color-mix(in srgb, var(--brand-primary) 4%, transparent); }
 
     .dept-badge {
       display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.03em;
     }
-    .dept-badge-mess { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-    .dept-badge-hostel { background: rgba(108,99,255,0.18); color: #a78bfa; border: 1px solid rgba(108,99,255,0.3); }
-    .dept-badge-events { background: rgba(167,139,250,0.18); color: #c084fc; border: 1px solid rgba(167,139,250,0.3); }
-    .dept-badge-laundry { background: rgba(52,211,153,0.18); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .dept-badge-mess { background: color-mix(in srgb, var(--brand-warning) 18%, transparent); color: var(--brand-warning); border: 1px solid color-mix(in srgb, var(--brand-warning) 30%, transparent); }
+    .dept-badge-hostel { background: color-mix(in srgb, var(--brand-primary) 18%, transparent); color: var(--brand-primary); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); }
+    .dept-badge-events { background: color-mix(in srgb, var(--brand-primary) 18%, transparent); color: var(--brand-primary); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); }
+    .dept-badge-laundry { background: color-mix(in srgb, var(--brand-success) 18%, transparent); color: var(--brand-success); border: 1px solid color-mix(in srgb, var(--brand-success) 30%, transparent); }
     .dept-badge-admin { background: rgba(236,72,153,0.18); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
     .dept-badge-administration { background: rgba(236,72,153,0.18); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
-    .dept-badge-tasks { background: rgba(59,130,246,0.18); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
-    .dept-badge-water-tds { background: rgba(14,165,233,0.18); color: #38bdf8; border: 1px solid rgba(14,165,233,0.3); }
+    .dept-badge-tasks { background: color-mix(in srgb, var(--brand-primary) 18%, transparent); color: var(--brand-primary); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); }
+    .dept-badge-water-tds { background: rgba(14,165,233,0.18); color: var(--brand-primary); border: 1px solid rgba(14,165,233,0.3); }
     .dept-badge-cleanliness { background: rgba(20,184,166,0.18); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.3); }
-    .dept-badge-food-testing { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-    .dept-badge-electricity { background: rgba(250,204,21,0.18); color: #fde047; border: 1px solid rgba(250,204,21,0.3); }
+    .dept-badge-food-testing { background: color-mix(in srgb, var(--brand-danger) 18%, transparent); color: var(--brand-danger); border: 1px solid color-mix(in srgb, var(--brand-danger) 30%, transparent); }
+    .dept-badge-electricity { background: rgba(250,204,21,0.18); color: var(--brand-warning); border: 1px solid rgba(250,204,21,0.3); }
 
     .auto-purge-banner {
       display: flex; align-items: center; gap: var(--sp-3); padding: 12px 16px;
-      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: var(--radius-lg); color: #60a5fa; font-size: 0.85rem; margin-bottom: var(--sp-6);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
+      border-radius: var(--radius-lg); color: var(--brand-primary); font-size: 0.85rem; margin-bottom: var(--sp-6);
     }
   </style>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>

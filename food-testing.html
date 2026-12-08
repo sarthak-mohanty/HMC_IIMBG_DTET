@@ -51,7 +51,7 @@
     .premium-form-control:focus {
       background: var(--bg-surface);
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 20%, transparent);
       outline: none;
     }
 
@@ -74,14 +74,14 @@
 
     .tab-btn.active {
       color: var(--brand-primary);
-      background: rgba(124, 58, 237, 0.12);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
     }
 
     .star-btn {
       transition: var(--transition-fast);
     }
     .star-btn:hover, .star-btn.active {
-      color: #fbbf24 !important;
+      color: var(--brand-warning) !important;
       transform: scale(1.15);
     }
 
@@ -158,6 +158,8 @@
       cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -344,7 +346,7 @@
           <input type="file" id="form-image-input" class="premium-form-control" accept="image/*">
           <div id="image-upload-preview" style="display:none; margin-top: 10px; align-items: center; gap: 12px">
             <img id="form-image-preview" src="" style="max-height: 150px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle)">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="removeFoodPhoto()" style="color:var(--brand-danger); border-color:rgba(239,68,68,0.3); font-weight:700">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="removeFoodPhoto()" style="color:var(--brand-danger); border-color:color-mix(in srgb, var(--brand-danger) 30%, transparent); font-weight:700">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:4px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Remove Photo
             </button>
           </div>
@@ -745,7 +747,7 @@
             </td>
             <td style="text-align: center; font-weight:700">${tr.assigned || 0}</td>
             <td style="text-align: center; font-weight:700; color:var(--brand-success)">${tr.completed || 0}</td>
-            <td style="text-align: center; color:#fbbf24; font-weight:700">${avgText}</td>
+            <td style="text-align: center; color:var(--brand-warning); font-weight:700">${avgText}</td>
           </tr>
         `;
       });
@@ -811,7 +813,7 @@
         let ratingHtml = '';
         if (isCompleted) {
           const ratingVal = parseInt(rep.rating) || 0;
-          const starsHtml = Array.from({length: 5}, (_, i) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="${i < ratingVal ? '#fbbf24' : 'none'}" stroke="#fbbf24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join('');
+          const starsHtml = Array.from({length: 5}, (_, i) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="${i < ratingVal ? '#fbbf24' : 'none'}" stroke="var(--brand-warning)" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join('');
           const reviewTextClean = (rep.review || '').trim();
           ratingHtml = `
             <span style="display:inline-flex;gap:2px;align-items:center">${starsHtml}</span>
@@ -869,7 +871,7 @@
   // Modal full image view popup
   window.viewFullImagePopup = function(imgSrc) {
     const win = window.open('', '_blank');
-    win.document.write(`<html><body style="margin:0;background:#0f172a;display:flex;align-items:center;justify-content:center;height:100vh"><img src="${imgSrc}" style="max-width:95%;max-height:95%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.5)"></body></html>`);
+    win.document.write(`<html><body style="margin:0;background:var(--text-primary);display:flex;align-items:center;justify-content:center;height:100vh"><img src="${imgSrc}" style="max-width:95%;max-height:95%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.5)"></body></html>`);
     win.document.close();
   };
 

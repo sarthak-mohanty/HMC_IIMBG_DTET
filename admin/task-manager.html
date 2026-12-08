@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../css/tasks.css">
   <link rel="stylesheet" href="../css/theme.css">
   <script type="module">import { initTheme } from '../js/theme.js'; initTheme();</script>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -431,7 +433,7 @@
 
       // Transfer request notice
       if (t.transferRequested && (isAssignedByMe || currentUser.role === 'admin')) {
-        actionBtns += `<div style="padding:4px 8px;background:rgba(251,191,36,0.12);border-left:2px solid #fbbf24;border-radius:4px;font-size:0.72rem;margin-bottom:4px;color:#fbbf24">
+        actionBtns += `<div style="padding:4px 8px;background:color-mix(in srgb, var(--brand-warning) 12%, transparent);border-left:2px solid var(--brand-warning);border-radius:4px;font-size:0.72rem;margin-bottom:4px;color:var(--brand-warning)">
           ⚠ <strong>Transfer Requested</strong>: ${(t.transferReason||'Cannot complete task').substring(0,60)}${t.transferReason?.length>60?'…':''}
         </div>`;
       }

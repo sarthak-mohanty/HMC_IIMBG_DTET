@@ -115,7 +115,7 @@ export function renderSidebar(activePage = '') {
           onerror="this.src='/assets/hmc-logo.png';this.onerror=function(){this.outerHTML='<div class=\\'sidebar-brand-logo\\'>HMC</div>'}">
         <div class="sidebar-brand-text">
           <span class="sidebar-brand-name" style="white-space:nowrap;font-size:0.95rem;font-weight:800">HMC Portal</span>
-          <span class="sidebar-brand-sub" style="white-space:nowrap;font-size:0.75rem">IIM Bodhgaya</span>
+          <span class="sidebar-brand-sub" style="white-space:nowrap;font-size:0.75rem">IIM Bodh Gaya</span>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:var(--sp-2); border-top:1px solid var(--border-subtle); padding-top:var(--sp-3); margin-top:4px">

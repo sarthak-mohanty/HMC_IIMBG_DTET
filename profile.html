@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/theme.css">
   <script type="module">import { initTheme } from './js/theme.js'; initTheme();</script>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -40,7 +42,7 @@
                 <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatarChange(this)">
               </label>
             </div>
-            <div id="avatar-error-box" style="display:none;margin:0 auto 8px;max-width:300px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:8px 12px;font-size:0.78rem;color:#f87171;word-break:break-word;text-align:left"></div>
+            <div id="avatar-error-box" style="display:none;margin:0 auto 8px;max-width:300px;background:color-mix(in srgb, var(--brand-danger) 12%, transparent);border:1px solid color-mix(in srgb, var(--brand-danger) 40%, transparent);border-radius:8px;padding:8px 12px;font-size:0.78rem;color:var(--brand-danger);word-break:break-word;text-align:left"></div>
 
             <h2 id="p-name" style="font-size:1.75rem; font-weight:800; margin-bottom:8px; letter-spacing:-0.01em">—</h2>
             
@@ -188,15 +190,15 @@
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-5)">
-              <div style="text-align:center;padding:var(--sp-4);background:rgba(108,99,255,0.08);border-radius:var(--radius-md)">
+              <div style="text-align:center;padding:var(--sp-4);background:color-mix(in srgb, var(--brand-primary) 8%, transparent);border-radius:var(--radius-md)">
                 <div style="font-size:2rem;font-weight:800;color:var(--brand-primary)" id="tr-assigned">0</div>
                 <div style="font-size:0.72rem;color:var(--text-muted)">Assigned</div>
               </div>
-              <div style="text-align:center;padding:var(--sp-4);background:rgba(16,185,129,0.08);border-radius:var(--radius-md)">
+              <div style="text-align:center;padding:var(--sp-4);background:color-mix(in srgb, var(--brand-success) 8%, transparent);border-radius:var(--radius-md)">
                 <div style="font-size:2rem;font-weight:800;color:var(--brand-success)" id="tr-completed">0</div>
                 <div style="font-size:0.72rem;color:var(--text-muted)">Completed</div>
               </div>
-              <div style="text-align:center;padding:var(--sp-4);background:rgba(245,158,11,0.08);border-radius:var(--radius-md)">
+              <div style="text-align:center;padding:var(--sp-4);background:color-mix(in srgb, var(--brand-warning) 8%, transparent);border-radius:var(--radius-md)">
                 <div id="tr-rating-display" style="font-size:1.2rem">—</div>
                 <div style="font-size:0.72rem;color:var(--text-muted)">Avg Rating</div>
               </div>
@@ -219,7 +221,7 @@
         </div>
 
           <!-- Danger Zone -->
-          <div class="card hidden" id="danger-zone-card" style="border-color:rgba(239,68,68,0.25)">
+          <div class="card hidden" id="danger-zone-card" style="border-color:color-mix(in srgb, var(--brand-danger) 25%, transparent)">
             <div class="card-header">
               <h3 class="card-title" style="color:var(--brand-danger)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -230,7 +232,7 @@
               Permanently delete your account and all associated data. This action cannot be undone.
             </p>
             <button class="btn"
-              style="background:rgba(239,68,68,0.1);color:var(--brand-danger);border:1px solid rgba(239,68,68,0.3);width:100%"
+              style="background:color-mix(in srgb, var(--brand-danger) 10%, transparent);color:var(--brand-danger);border:1px solid color-mix(in srgb, var(--brand-danger) 30%, transparent);width:100%"
               onclick="openDeleteModal()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
               Delete My Account
@@ -246,7 +248,7 @@
 <div class="modal-overlay" id="delete-account-modal">
   <div class="modal" style="max-width:420px">
     <div style="text-align:center;margin-bottom:var(--sp-5)">
-      <div style="width:56px;height:56px;border-radius:50%;background:rgba(239,68,68,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-4)">
+      <div style="width:56px;height:56px;border-radius:50%;background:color-mix(in srgb, var(--brand-danger) 12%, transparent);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-4)">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand-danger)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
       </div>
       <h3 style="color:var(--brand-danger);font-size:1.2rem;margin-bottom:var(--sp-2)">Delete Account?</h3>

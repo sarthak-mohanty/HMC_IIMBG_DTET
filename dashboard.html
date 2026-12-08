@@ -11,12 +11,12 @@
   <script type="module">import { initTheme } from './js/theme.js'; initTheme();</script>
   <style>
     .birthday-banner {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(236, 72, 153, 0.14) 50%, rgba(245, 158, 11, 0.12) 100%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 16%, transparent) 0%, rgba(236, 72, 153, 0.14) 50%, color-mix(in srgb, var(--brand-warning) 12%, transparent) 100%);
       backdrop-filter: var(--glass-blur);
       border: 1.5px solid rgba(236, 72, 153, 0.45);
       border-radius: var(--radius-xl);
       padding: var(--sp-5) var(--sp-6);
-      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.12);
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--brand-primary) 12%, transparent);
       position: relative;
       overflow: hidden;
       margin-bottom: var(--sp-6);
@@ -27,7 +27,7 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b);
+      background: linear-gradient(90deg, var(--brand-primary), #ec4899, var(--brand-warning));
     }
     .birthday-content {
       display: flex;
@@ -39,7 +39,7 @@
       width: 50px;
       height: 50px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      background: linear-gradient(135deg, var(--brand-primary), #ec4899);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -75,6 +75,8 @@
       margin-left: auto;
     }
   </style>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -101,9 +103,9 @@
           </div>
           <div class="birthday-text-wrap">
             <div class="birthday-heading">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--brand-warning)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <span>HMC Birthday Celebration</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--brand-warning)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
             <div class="birthday-message" id="birthday-greeting-text"></div>
           </div>
@@ -603,7 +605,7 @@
         return `
           <a href="notices.html" style="display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid var(--border-subtle); text-decoration:none; color:inherit; transition:background 0.15s">
             <div style="display:flex; align-items:center; gap:8px; overflow:hidden">
-              ${n.isPinned ? '<span style="color:#f59e0b; font-size:0.72rem; font-weight:800; border:1px solid rgba(245,158,11,0.4); border-radius:3px; padding:1px 5px">PINNED</span>' : ''}
+              ${n.isPinned ? '<span style="color:var(--brand-warning); font-size:0.72rem; font-weight:800; border:1px solid color-mix(in srgb, var(--brand-warning) 40%, transparent); border-radius:3px; padding:1px 5px">PINNED</span>' : ''}
               <span style="font-weight:700; font-size:0.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${escapeHtml(n.title)}</span>
             </div>
             <span style="font-size:0.75rem; color:var(--text-muted); flex-shrink:0">${dStr}</span>

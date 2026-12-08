@@ -12,17 +12,17 @@
   <style>
     /* ── CSS Variables (matches HMC Portal design system) ── */
     :root {
-      --brand-primary:   #6C63FF;
-      --brand-secondary: #A78BFA;
-      --brand-success:   #10B981;
-      --brand-danger:    #EF4444;
-      --brand-warning:   #F59E0B;
-      --bg-base:         #0A0A1A;
-      --bg-elevated:     #1A1A3E;
+      --brand-primary:   var(--brand-primary);
+      --brand-secondary: var(--brand-primary);
+      --brand-success:   var(--brand-success);
+      --brand-danger:    var(--brand-danger);
+      --brand-warning:   var(--brand-warning);
+      --bg-base:         var(--bg-surface);
+      --bg-elevated:     var(--bg-surface);
       --bg-card:         #12122A;
-      --text-primary:    #F0F0FF;
-      --text-muted:      #6B6B9A;
-      --border-subtle:   rgba(108, 99, 255, 0.15);
+      --text-primary:    var(--text-primary);
+      --text-muted:      var(--text-muted);
+      --border-subtle:   color-mix(in srgb, var(--brand-primary) 15%, transparent);
       --font-primary:    'Inter', sans-serif;
       --radius-sm:       0.5rem;
       --radius-md:       0.75rem;
@@ -43,8 +43,8 @@
 
     body {
       background:
-        radial-gradient(ellipse at 80% -10%, rgba(108,99,255,0.25) 0%, transparent 55%),
-        radial-gradient(ellipse at -10% 80%, rgba(167,139,250,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% -10%, color-mix(in srgb, var(--brand-primary) 25%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse at -10% 80%, color-mix(in srgb, var(--brand-primary) 12%, transparent) 0%, transparent 50%),
         var(--bg-base);
     }
 
@@ -60,7 +60,7 @@
       text-align: center;
       margin-bottom: 2.5rem;
       padding: 2rem 1.5rem 2.5rem;
-      background: linear-gradient(135deg, rgba(26,26,62,0.8), rgba(18,18,42,0.6));
+      background: linear-gradient(135deg, rgba(30,33,30,0.8), rgba(22,24,22,0.6));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
       backdrop-filter: blur(20px);
@@ -71,7 +71,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(108,99,255,0.06), transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 6%, transparent), transparent);
       pointer-events: none;
     }
     /* HMC logo — top right, professional */
@@ -85,7 +85,7 @@
       object-fit: contain;
       background: #ffffff !important;
       padding: 2px;
-      border: 2px solid #CBD5E1;
+      border: 2px solid var(--border-normal);
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
       mix-blend-mode: normal !important;
       z-index: 2;
@@ -97,7 +97,7 @@
       font-size: 1.4rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #a78bfa, var(--brand-primary));
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -129,8 +129,8 @@
       margin-top: 1rem;
       padding: 0.3rem 0.9rem;
       border-radius: 999px;
-      background: rgba(108,99,255,0.12);
-      border: 1px solid rgba(108,99,255,0.25);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--brand-primary) 25%, transparent);
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--brand-secondary);
@@ -164,7 +164,7 @@
 
     /* ── Contact Info Block ── */
     .contact-block {
-      background: rgba(26,26,62,0.55);
+      background: rgba(30,33,30,0.55);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
       padding: 1.5rem;
@@ -194,7 +194,7 @@
     .field-input,
     .field-select,
     .field-textarea {
-      background: rgba(10,10,26,0.6);
+      background: rgba(14,16,14,0.6);
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 0.75rem 0.9rem;
@@ -208,7 +208,7 @@
     .field-input::placeholder, .field-textarea::placeholder { color: var(--text-muted); }
     .field-input:focus, .field-select:focus, .field-textarea:focus {
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 15%, transparent);
     }
     .field-select {
       appearance: none;
@@ -218,7 +218,7 @@
       padding-right: 2.2rem;
       cursor: pointer;
     }
-    .field-select option { background: #1A1A3E; }
+    .field-select option { background: var(--bg-surface); }
     .field-textarea { resize: vertical; min-height: 80px; }
 
     /* ── Request Type Cards ── */
@@ -232,7 +232,7 @@
       position: relative;
       padding: 1.25rem;
       border-radius: var(--radius-lg);
-      background: rgba(26,26,62,0.5);
+      background: rgba(30,33,30,0.5);
       border: 1.5px solid var(--border-subtle);
       cursor: pointer;
       transition: all var(--transition);
@@ -244,16 +244,16 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(108,99,255,0.08), transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 8%, transparent), transparent);
       opacity: 0;
       transition: opacity var(--transition);
     }
-    .type-card:hover { border-color: rgba(108,99,255,0.35); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .type-card:hover { border-color: color-mix(in srgb, var(--brand-primary) 35%, transparent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
     .type-card:hover::before { opacity: 1; }
     .type-card.selected {
       border-color: var(--brand-primary);
-      background: rgba(108,99,255,0.12);
-      box-shadow: 0 0 0 3px rgba(108,99,255,0.15), 0 8px 24px rgba(108,99,255,0.15);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 15%, transparent), 0 8px 24px color-mix(in srgb, var(--brand-primary) 15%, transparent);
       transform: translateY(-2px);
     }
     .type-card.selected::before { opacity: 1; }
@@ -298,7 +298,7 @@
 
     /* ── Dynamic Fields Panel ── */
     .dynamic-fields {
-      background: rgba(26,26,62,0.55);
+      background: rgba(30,33,30,0.55);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
       padding: 1.5rem;
@@ -322,7 +322,7 @@
       width: 100%;
       padding: 1rem;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, var(--brand-primary), #8B5CF6);
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary));
       color: #fff;
       font-family: var(--font-primary);
       font-size: 1rem;
@@ -330,7 +330,7 @@
       border: none;
       cursor: pointer;
       transition: all var(--transition);
-      box-shadow: 0 4px 24px rgba(108,99,255,0.4);
+      box-shadow: 0 4px 24px color-mix(in srgb, var(--brand-primary) 40%, transparent);
       position: relative;
       overflow: hidden;
       letter-spacing: 0.01em;
@@ -343,7 +343,7 @@
       opacity: 0;
       transition: opacity var(--transition);
     }
-    .submit-btn:hover { box-shadow: 0 8px 32px rgba(108,99,255,0.55); transform: translateY(-2px); }
+    .submit-btn:hover { box-shadow: 0 8px 32px color-mix(in srgb, var(--brand-primary) 55%, transparent); transform: translateY(-2px); }
     .submit-btn:hover::before { opacity: 1; }
     .submit-btn:active { transform: translateY(0); }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
@@ -380,8 +380,8 @@
       width: 80px;
       height: 80px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(16,185,129,0.05));
-      border: 2px solid rgba(16,185,129,0.35);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--brand-success) 20%, transparent), color-mix(in srgb, var(--brand-success) 5%, transparent));
+      border: 2px solid color-mix(in srgb, var(--brand-success) 35%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -409,8 +409,8 @@
       display: inline-block;
       padding: 0.4rem 1rem;
       border-radius: 999px;
-      background: rgba(108,99,255,0.12);
-      border: 1px solid rgba(108,99,255,0.25);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--brand-primary) 25%, transparent);
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--brand-primary);
@@ -421,7 +421,7 @@
       margin-top: 1rem;
       padding: 0.75rem 2rem;
       border-radius: var(--radius-lg);
-      background: rgba(108,99,255,0.12);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
       border: 1.5px solid var(--border-subtle);
       color: var(--brand-primary);
       font-family: var(--font-primary);
@@ -430,7 +430,7 @@
       cursor: pointer;
       transition: all var(--transition);
     }
-    .ty-back-btn:hover { background: rgba(108,99,255,0.2); transform: translateY(-1px); }
+    .ty-back-btn:hover { background: color-mix(in srgb, var(--brand-primary) 20%, transparent); transform: translateY(-1px); }
 
     /* ── Loading Overlay ── */
     #loadingOverlay {
@@ -458,8 +458,8 @@
 
     /* ── Error banner ── */
     .error-banner {
-      background: rgba(239,68,68,0.1);
-      border: 1px solid rgba(239,68,68,0.3);
+      background: color-mix(in srgb, var(--brand-danger) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--brand-danger) 30%, transparent);
       border-radius: var(--radius-md);
       padding: 0.9rem 1.1rem;
       color: var(--brand-danger);
@@ -500,8 +500,8 @@
     #inactiveScreen.visible { display: flex; }
     .inactive-icon {
       width: 72px; height: 72px;
-      background: rgba(239,68,68,0.12);
-      border: 2px solid rgba(239,68,68,0.3);
+      background: color-mix(in srgb, var(--brand-danger) 12%, transparent);
+      border: 2px solid color-mix(in srgb, var(--brand-danger) 30%, transparent);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       font-size: 2rem;
@@ -528,6 +528,8 @@
       .request-types-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 
@@ -551,7 +553,7 @@
       <p class="event-subtitle" id="eventSubtitle">Submit your service request for campus events</p>
       <div style="display:flex;justify-content:center;gap:10px;margin-top:1rem;flex-wrap:wrap">
         <span class="event-pill" id="eventPill">External Request Portal</span>
-        <button type="button" onclick="openTrackModal()" style="background:rgba(108,99,255,0.2);border:1px solid var(--brand-primary);color:#fff;border-radius:999px;padding:0.35rem 1.1rem;font-size:0.75rem;font-weight:700;cursor:pointer">Track Request by Unique ID</button>
+        <button type="button" onclick="openTrackModal()" style="background:color-mix(in srgb, var(--brand-primary) 20%, transparent);border:1px solid var(--brand-primary);color:#fff;border-radius:999px;padding:0.35rem 1.1rem;font-size:0.75rem;font-weight:700;cursor:pointer">Track Request by Unique ID</button>
       </div>
     </header>
 
@@ -1071,7 +1073,7 @@
 
         // Render result box
         const statusColors = { approved: '#10B981', rejected: '#EF4444', pending: '#F59E0B' };
-        document.getElementById('trackResultStatus').innerHTML = `<span style="padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:800;background:${statusColors[reqData.status]||'#94A3B8'}22;color:${statusColors[reqData.status]||'#94A3B8'};text-transform:uppercase">${reqData.status || 'Pending'}</span>`;
+        document.getElementById('trackResultStatus').innerHTML = `<span style="padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:800;background:${statusColors[reqData.status]||'#94A3B8'}22;color:${statusColors[reqData.status]||'var(--text-muted)'};text-transform:uppercase">${reqData.status || 'Pending'}</span>`;
         document.getElementById('trackResultType').textContent = reqData.requestType || 'General Request';
         document.getElementById('trackResultName').textContent = reqData.contact?.name || reqData.contactName || '—';
         document.getElementById('trackResultOrg').textContent = reqData.contact?.organization || reqData.orgName || '—';

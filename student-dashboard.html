@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Student Portal — IIM Bodhgaya</title>
+  <title>Student Portal · IIM Bodh Gaya</title>
   <meta name="description" content="Student portal for IIM Bodhgaya — view HMC committee, calendar, events and announcements.">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/dashboard.css">
@@ -14,6 +14,8 @@
     import { initTheme } from './js/theme.js';
     initTheme();
   </script>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -28,12 +30,12 @@
     <!-- ───── HOME SECTION ───── -->
     <section id="section-home" class="student-section" style="padding:var(--sp-8) var(--sp-8) var(--sp-6)">
       <!-- Hero -->
-      <div class="welcome-banner" style="margin-bottom:var(--sp-6); display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%); border:1px solid rgba(255,255,255,0.18); border-radius:var(--radius-xl); padding:var(--sp-6) var(--sp-8); box-shadow:0 8px 30px rgba(37,99,235,0.2)">
+      <div class="welcome-banner" style="margin-bottom:var(--sp-6); display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary) 60%, var(--brand-primary) 100%); border:1px solid rgba(255,255,255,0.18); border-radius:var(--radius-xl); padding:var(--sp-6) var(--sp-8); box-shadow:0 8px 30px color-mix(in srgb, var(--brand-primary) 20%, transparent)">
         <div class="welcome-info">
           <div style="font-size:1.15rem; font-weight:700; color:rgba(255,255,255,0.9); margin-bottom:2px">Welcome</div>
           <div class="welcome-name" id="wb-name" style="font-size:1.75rem; font-weight:800; color:#ffffff; letter-spacing:-0.02em; line-height:1.2; margin:0">Student</div>
           <div class="welcome-meta" style="color:rgba(255,255,255,0.92); font-size:0.88rem; font-weight:500; margin-top:6px; display:flex; align-items:center; gap:8px">
-            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#10b981"></span>
+            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--brand-success)"></span>
             Hostel Management Committee Official Portal
           </div>
         </div>
@@ -117,7 +119,7 @@
     <!-- ───── COMMITTEE SECTION ───── -->
     <section id="section-committee" class="student-section hidden" style="padding:var(--sp-8)">
       <h1 class="page-title" style="margin-bottom:4px">Current HMC Committee</h1>
-      <p class="page-subtitle" style="margin-bottom:var(--sp-6)">2025–26 Hostel Management Committee — IIM Bodhgaya</p>
+      <p class="page-subtitle" style="margin-bottom:var(--sp-6)">Hostel &amp; Mess Committee, 2025–26</p>
 
       <div id="committee-grid" class="committee-public-grid">
         <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
@@ -420,7 +422,7 @@
         }
 
         const roomDetailsHtml = `
-          <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(16,185,129,0.2);display:flex;gap:12px;font-size:0.8rem;color:var(--text-primary);flex-wrap:wrap">
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb, var(--brand-success) 20%, transparent);display:flex;gap:12px;font-size:0.8rem;color:var(--text-primary);flex-wrap:wrap">
             ${foundActiveEntry.clothesCount !== undefined ? `<span><strong>Clothes:</strong> ${foundActiveEntry.clothesCount} pcs</span>` : ''}
             ${foundActiveEntry.weight ? `<span><strong>Weight:</strong> ${foundActiveEntry.weight} kg</span>` : ''}
             ${foundActiveSched.deliveryDate ? `<span><strong>Expected Delivery:</strong> ${formatDate(foundActiveSched.deliveryDate)}</span>` : ''}
@@ -428,11 +430,11 @@
         `;
 
         container.innerHTML = `
-          <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius-md); padding: 14px 16px;">
+          <div style="background: color-mix(in srgb, var(--brand-success) 8%, transparent); border: 1px solid color-mix(in srgb, var(--brand-success) 25%, transparent); border-radius: var(--radius-md); padding: 14px 16px;">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px">
-              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981"></span>
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--brand-success)"></span>
               <strong style="color:var(--brand-success); font-size:0.92rem">Laundry: ${escapeHtml(st)}</strong>
-              <span style="padding:2px 8px;border-radius:var(--radius-full);background:rgba(16,185,129,0.2);color:#10b981;font-weight:700;font-size:0.75rem;margin-left:auto">${escapeHtml(st)}</span>
+              <span style="padding:2px 8px;border-radius:var(--radius-full);background:color-mix(in srgb, var(--brand-success) 20%, transparent);color:var(--brand-success);font-weight:700;font-size:0.75rem;margin-left:auto">${escapeHtml(st)}</span>
             </div>
             <div style="font-size:0.83rem; color:var(--text-secondary); line-height:1.4">
               <strong>Batch:</strong> ${escapeHtml(foundActiveSched.collectionId || foundActiveSched.groupName || 'Batch')}<br>
@@ -449,9 +451,9 @@
         }
 
         container.innerHTML = `
-          <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius-md); padding: 14px 16px;">
+          <div style="background: color-mix(in srgb, var(--brand-success) 8%, transparent); border: 1px solid color-mix(in srgb, var(--brand-success) 25%, transparent); border-radius: var(--radius-md); padding: 14px 16px;">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px">
-              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981"></span>
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--brand-success)"></span>
               <strong style="color:var(--brand-success); font-size:0.92rem">Laundry Collection Active Today</strong>
             </div>
             <div style="font-size:0.83rem; color:var(--text-secondary); line-height:1.4">
@@ -531,7 +533,7 @@
         return `
           <a href="notices.html" style="display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid var(--border-subtle); text-decoration:none; color:inherit; transition:background 0.15s">
             <div style="display:flex; align-items:center; gap:8px; overflow:hidden">
-              ${n.isPinned ? '<span style="color:#f59e0b; font-size:0.72rem; font-weight:800; border:1px solid rgba(245,158,11,0.4); border-radius:3px; padding:1px 5px">PINNED</span>' : ''}
+              ${n.isPinned ? '<span style="color:var(--brand-warning); font-size:0.72rem; font-weight:800; border:1px solid color-mix(in srgb, var(--brand-warning) 40%, transparent); border-radius:3px; padding:1px 5px">PINNED</span>' : ''}
               <span style="font-weight:700; font-size:0.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${escapeHtml(n.title)}</span>
             </div>
             <span style="font-size:0.75rem; color:var(--text-muted); flex-shrink:0">${formattedDate}</span>
@@ -614,7 +616,7 @@
       const d = new Date(e.date);
       return `
         <div style="display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-3) 0;border-bottom:1px solid var(--border-subtle)">
-          <div style="width:12px;height:12px;border-radius:3px;background:${colorDot[e.type]||'#6C63FF'};flex-shrink:0"></div>
+          <div style="width:12px;height:12px;border-radius:3px;background:${colorDot[e.type]||'var(--brand-primary)'};flex-shrink:0"></div>
           <div style="flex:1;font-weight:600;font-size:0.88rem">${e.title}</div>
           <div style="font-size:0.8rem;color:var(--text-muted)">${d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}</div>
           <span class="badge badge-${e.type==='holiday'?'danger':e.type==='festival'?'warning':'info'}" style="font-size:0.68rem">${e.type}</span>

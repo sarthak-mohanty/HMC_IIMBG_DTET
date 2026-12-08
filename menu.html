@@ -100,12 +100,12 @@
     }
     
     .header-col-btn:hover, .header-row-btn:hover, .day-column:hover {
-      background: rgba(124, 58, 237, 0.08) !important;
+      background: color-mix(in srgb, var(--brand-primary) 8%, transparent) !important;
       color: var(--brand-primary) !important;
     }
     
     .selected-hdr {
-      background: rgba(124, 58, 237, 0.2) !important;
+      background: color-mix(in srgb, var(--brand-primary) 20%, transparent) !important;
       color: #ffffff !important;
       box-shadow: inset 0 0 0 1px var(--brand-primary) !important;
     }
@@ -123,35 +123,35 @@
     }
     .edit-grid-theme-white {
       background: #ffffff !important;
-      color: #0f172a !important;
-      border-color: #cbd5e1 !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-normal) !important;
     }
     .edit-grid-theme-white th {
-      background: #f1f5f9 !important;
-      color: #475569 !important;
-      border-color: #cbd5e1 !important;
+      background: var(--bg-elevated) !important;
+      color: var(--text-secondary) !important;
+      border-color: var(--border-normal) !important;
     }
     .edit-grid-theme-white td {
-      border-color: #e2e8f0 !important;
+      border-color: var(--border-subtle) !important;
     }
     .edit-grid-theme-white .day-column {
-      background: #f8fafc !important;
-      color: #0f172a !important;
+      background: var(--bg-base) !important;
+      color: var(--text-primary) !important;
     }
     .edit-grid-theme-white .food-tag {
-      background: #e2e8f0 !important;
-      border-color: #cbd5e1 !important;
-      color: #1e293b !important;
+      background: var(--border-subtle) !important;
+      border-color: var(--border-normal) !important;
+      color: var(--text-primary) !important;
     }
     .edit-grid-theme-white .design-cell:hover {
-      background: #f1f5f9 !important;
+      background: var(--bg-elevated) !important;
     }
     .edit-grid-theme-dark {
-      background: #1e293b !important;
+      background: var(--text-primary) !important;
     }
     .edit-grid-theme-navy {
-      background: #0f172a !important;
-      border-color: #1e293b !important;
+      background: var(--text-primary) !important;
+      border-color: var(--text-primary) !important;
     }
     .edit-grid-theme-forest {
       background: #064e3b !important;
@@ -165,16 +165,16 @@
       color: var(--text-secondary) !important;
     }
     .edit-hdr-color-golden th, .edit-hdr-color-golden .day-column {
-      color: #fbbf24 !important;
+      color: var(--brand-warning) !important;
     }
     .edit-hdr-color-skyblue th, .edit-hdr-color-skyblue .day-column {
-      color: #38bdf8 !important;
+      color: var(--brand-primary) !important;
     }
     .edit-hdr-color-orange th, .edit-hdr-color-orange .day-column {
       color: #fb923c !important;
     }
     .edit-hdr-color-violet th, .edit-hdr-color-violet .day-column {
-      color: #c084fc !important;
+      color: var(--brand-primary) !important;
     }
     .edit-hdr-color-white th, .edit-hdr-color-white .day-column {
       color: #ffffff !important;
@@ -184,10 +184,10 @@
       color: var(--text-normal) !important;
     }
     .edit-text-color-golden {
-      color: #fbbf24 !important;
+      color: var(--brand-warning) !important;
     }
     .edit-text-color-skyblue {
-      color: #38bdf8 !important;
+      color: var(--brand-primary) !important;
     }
     .edit-text-color-orange {
       color: #fb923c !important;
@@ -253,7 +253,7 @@
     }
 
     .design-cell:hover {
-      background: rgba(124, 58, 237, 0.05);
+      background: color-mix(in srgb, var(--brand-primary) 5%, transparent);
     }
 
     .cell-inner-wrapper {
@@ -272,11 +272,11 @@
 
     /* Text & badge formatting for selected cell state */
     .design-cell.selected {
-      background: rgba(124, 58, 237, 0.15) !important;
+      background: color-mix(in srgb, var(--brand-primary) 15%, transparent) !important;
       box-shadow: inset 0 0 0 1px var(--brand-primary) !important;
     }
     .design-cell.selected .food-tag {
-      background: rgba(124, 58, 237, 0.25) !important;
+      background: color-mix(in srgb, var(--brand-primary) 25%, transparent) !important;
       border-color: var(--brand-primary) !important;
       color: #ffffff !important;
     }
@@ -286,7 +286,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #7c3aed !important;
+      background: var(--brand-primary) !important;
       border: 1px solid #9333ea !important;
       padding: 4px 10px;
       border-radius: 12px;
@@ -318,7 +318,7 @@
     }
 
     .food-tag .remove-btn:hover {
-      background: #ef4444 !important;
+      background: var(--brand-danger) !important;
       color: #ffffff !important;
     }
 
@@ -371,7 +371,7 @@
     .food-selector-item:hover {
       border-color: var(--brand-primary);
       color: var(--brand-primary);
-      background: rgba(124, 58, 237, 0.05);
+      background: color-mix(in srgb, var(--brand-primary) 5%, transparent);
     }
 
     /* Right Panel checkmark group */
@@ -486,7 +486,7 @@
     .premium-search-input:focus {
       background: var(--bg-surface);
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 15%, transparent);
       outline: none;
     }
 
@@ -532,7 +532,7 @@
     .premium-name-input:focus {
       background: var(--bg-surface);
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 15%, transparent);
       outline: none;
     }
 
@@ -559,15 +559,15 @@
       justify-content: center;
     }
     .rating-star-btn:hover {
-      border-color: #f59e0b;
-      color: #f59e0b;
+      border-color: var(--brand-warning);
+      color: var(--brand-warning);
       transform: scale(1.1);
     }
     .rating-star-btn.selected {
-      background: #f59e0b;
-      border-color: #f59e0b;
+      background: var(--brand-warning);
+      border-color: var(--brand-warning);
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--brand-warning) 40%, transparent);
       transform: scale(1.1);
     }
 
@@ -593,24 +593,26 @@
       color: var(--text-primary);
     }
     .fb-pill-btn.opt-satisfied.selected {
-      background: rgba(34, 197, 94, 0.22);
-      border-color: #22c55e;
-      color: #4ade80;
-      box-shadow: 0 0 6px rgba(34, 197, 94, 0.25);
+      background: color-mix(in srgb, var(--brand-success) 22%, transparent);
+      border-color: var(--brand-success);
+      color: var(--brand-success);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--brand-success) 25%, transparent);
     }
     .fb-pill-btn.opt-improvement.selected {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: #f59e0b;
-      color: #fbbf24;
-      box-shadow: 0 0 6px rgba(245, 158, 11, 0.25);
+      background: color-mix(in srgb, var(--brand-warning) 22%, transparent);
+      border-color: var(--brand-warning);
+      color: var(--brand-warning);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--brand-warning) 25%, transparent);
     }
     .fb-pill-btn.opt-change.selected {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: #ef4444;
-      color: #f87171;
-      box-shadow: 0 0 6px rgba(239, 68, 68, 0.25);
+      background: color-mix(in srgb, var(--brand-danger) 22%, transparent);
+      border-color: var(--brand-danger);
+      color: var(--brand-danger);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--brand-danger) 25%, transparent);
     }
   </style>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -687,10 +689,10 @@
             </div>
 
             <!-- FEEDBACK CLOSED BANNER (Shown when closed) -->
-            <div id="feedback-closed-banner" class="hidden" style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: var(--radius-md); padding: var(--sp-5) var(--sp-6); margin-bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-6);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" style="flex-shrink:0; margin-right: var(--sp-2);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div id="feedback-closed-banner" class="hidden" style="background: color-mix(in srgb, var(--brand-danger) 8%, transparent); border: 1px solid color-mix(in srgb, var(--brand-danger) 25%, transparent); border-radius: var(--radius-md); padding: var(--sp-5) var(--sp-6); margin-bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-6);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand-danger)" stroke-width="2" style="flex-shrink:0; margin-right: var(--sp-2);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <div>
-                <strong style="color: #f87171; font-size: 0.95rem;">Mess Feedback Window Currently Closed</strong>
+                <strong style="color: var(--brand-danger); font-size: 0.95rem;">Mess Feedback Window Currently Closed</strong>
                 <p style="margin: 4px 0 0 0; font-size: 0.82rem; color: var(--text-secondary);">
                   The Mess Menu Feedback Form automatically opens from the <strong>20th to 24th of each month</strong> (or when manually enabled by the Mess Committee).
                 </p>
@@ -716,7 +718,7 @@
               </div>
 
               <!-- 2. Overall Satisfaction Question (1-5) -->
-              <div style="background: rgba(124, 58, 237, 0.04); border: 1px solid rgba(124, 58, 237, 0.15); border-radius: var(--radius-md); padding: var(--sp-5); margin-bottom: var(--sp-6); text-align: center;">
+              <div style="background: color-mix(in srgb, var(--brand-primary) 4%, transparent); border: 1px solid color-mix(in srgb, var(--brand-primary) 15%, transparent); border-radius: var(--radius-md); padding: var(--sp-5); margin-bottom: var(--sp-6); text-align: center;">
                 <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: var(--sp-1);">
                   How satisfied are you with the current mess menu? *
                 </h3>
@@ -1427,12 +1429,12 @@
         <title>Mess Menu Feedback QR Code — HMC</title>
         <style>
           body { font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 40px; background: #fff; color: #111; }
-          .logo { font-size: 24px; font-weight: 800; margin-bottom: 8px; color: #7c3aed; }
+          .logo { font-size: 24px; font-weight: 800; margin-bottom: 8px; color: var(--brand-primary); }
           .sub { font-size: 14px; color: #555; margin-bottom: 24px; }
-          .qr-box { display: inline-block; padding: 20px; border: 2px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+          .qr-box { display: inline-block; padding: 20px; border: 2px solid var(--border-subtle); border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
           img { width: 250px; height: 250px; }
-          .instructions { margin-top: 24px; font-size: 16px; color: #1e293b; font-weight: 700; }
-          .url-text { margin-top: 12px; font-size: 12px; color: #64748b; word-break: break-all; }
+          .instructions { margin-top: 24px; font-size: 16px; color: var(--text-primary); font-weight: 700; }
+          .url-text { margin-top: 12px; font-size: 12px; color: var(--text-muted); word-break: break-all; }
         </style>
       </head>
       <body>
@@ -1491,7 +1493,7 @@
         </div>
         <div class="card" style="padding:var(--sp-4); text-align:center; background:var(--glass-bg); border:1px solid var(--glass-border)">
           <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase">Average Rating</div>
-          <div style="font-size:1.8rem; font-weight:800; color:#f59e0b; margin-top:4px">${avgRating} / 5</div>
+          <div style="font-size:1.8rem; font-weight:800; color:var(--brand-warning); margin-top:4px">${avgRating} / 5</div>
         </div>
       `;
 
@@ -1546,7 +1548,7 @@
               } else {
                 breakdownHtml += `
                   <div style="width:195px; min-width:195px; box-sizing:border-box; margin-top:6px; display:flex; flex-direction:column; gap:5px; font-size:0.74rem; font-weight:700; background:rgba(255,255,255,0.04); border:1px solid var(--border-normal); padding:8px; border-radius:var(--radius-md); backdrop-filter:blur(4px);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; color:#4ade80;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; color:var(--brand-success);">
                       <span>Satisfied</span>
                       <span style="font-weight:800; white-space:nowrap;">${satPct}% <span style="font-size:0.65rem; opacity:0.8;">(${stat.satisfied})</span></span>
                     </div>
@@ -1554,7 +1556,7 @@
                       <span>Need Imp.</span>
                       <span style="font-weight:800; white-space:nowrap;">${impPct}% <span style="font-size:0.65rem; opacity:0.8;">(${stat.need_improvement})</span></span>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; color:#f87171;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; color:var(--brand-danger);">
                       <span>Change</span>
                       <span style="font-weight:800; white-space:nowrap;">${chgPct}% <span style="font-size:0.65rem; opacity:0.8;">(${stat.change})</span></span>
                     </div>
@@ -1593,7 +1595,7 @@
                 <strong style="color:var(--text-primary); font-size:0.95rem">${fb.name}</strong> 
                 <span style="font-size:0.8rem; color:var(--text-muted)">(${fb.batch} • Roll: ${fb.rollNo})</span>
               </div>
-              <div style="color:#f59e0b; font-weight:800; font-size:1.05rem">${stars} (${fb.overallRating}/5)</div>
+              <div style="color:var(--brand-warning); font-weight:800; font-size:1.05rem">${stars} (${fb.overallRating}/5)</div>
             </div>
             ${cellFeedbackBadges ? `<div style="margin-top:10px">${cellFeedbackBadges}</div>` : ''}
             ${fb.suggestions ? `<div style="margin-top:10px; font-size:0.88rem; color:var(--text-secondary); background:rgba(255,255,255,0.02); padding:10px 14px; border-radius:var(--radius-sm); border-left:3px solid var(--brand-primary); font-style:italic">"${fb.suggestions}"</div>` : ''}
@@ -1863,7 +1865,7 @@
         const isActive = d.id === currentActiveMenuId;
 
         html += `
-          <div class="menu-card" style="cursor: pointer; ${isActive ? 'border-color: var(--brand-success); box-shadow: 0 0 10px rgba(34,197,94,0.15)' : ''}" onclick="previewSavedMenu('${d.id}')">
+          <div class="menu-card" style="cursor: pointer; ${isActive ? 'border-color: var(--brand-success); box-shadow: 0 0 10px color-mix(in srgb, var(--brand-success) 15%, transparent)' : ''}" onclick="previewSavedMenu('${d.id}')">
             <div>
               <div class="menu-card-title">${menu.name || 'Untitled Menu'} ${isActive ? '<span class="badge badge-success" style="font-size:0.65rem;margin-left:6px;vertical-align:middle">Active</span>' : ''}</div>
               <div class="menu-card-meta" style="margin-top:var(--sp-2)">
@@ -1880,7 +1882,7 @@
               }
 
               ${hasAccess ? 
-                `<button class="btn btn-sm" style="display: flex; justify-content: center; align-items: center; background: rgba(124, 58, 237, 0.15); border: 1px solid var(--brand-primary); color: var(--brand-primary);" onclick="event.stopPropagation(); copySavedMenu('${d.id}')">Copy Menu</button>` : 
+                `<button class="btn btn-sm" style="display: flex; justify-content: center; align-items: center; background: color-mix(in srgb, var(--brand-primary) 15%, transparent); border: 1px solid var(--brand-primary); color: var(--brand-primary);" onclick="event.stopPropagation(); copySavedMenu('${d.id}')">Copy Menu</button>` : 
                 `<button class="btn btn-sm" style="display: flex; justify-content: center; align-items: center;" disabled onclick="event.stopPropagation()">Copy</button>`
               }
               
@@ -2560,7 +2562,7 @@
           <title>${menuObj.name}</title>
           <style>
             body { font-family: sans-serif; padding: 20px; }
-            h2 { color: #7c3aed; margin-bottom: 5px; }
+            h2 { color: var(--brand-primary); margin-bottom: 5px; }
             .meta { color: #555; margin-bottom: 20px; font-size: 0.9rem; }
             table { width: 100%; border-collapse: collapse; margin-top: 10px; }
             th { background: #f4f4f4; text-align: left; font-weight: bold; border:1px solid #ddd; padding:10px; }

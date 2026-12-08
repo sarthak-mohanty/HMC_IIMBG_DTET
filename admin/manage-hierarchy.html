@@ -21,7 +21,7 @@
       align-items: center;
       gap: var(--sp-4);
       padding: var(--sp-4) var(--sp-5);
-      background: rgba(108,99,255,0.08);
+      background: color-mix(in srgb, var(--brand-primary) 8%, transparent);
       border-bottom: 1px solid var(--border-subtle);
     }
     .hierarchy-group-title {
@@ -66,6 +66,8 @@
       padding: var(--sp-5);
     }
   </style>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -198,7 +200,7 @@
       const members = allMembers.filter(m => m.supervisorId === sa.uid);
       html += `
         <div class="hierarchy-group" style="margin-left:var(--sp-6)">
-          <div class="hierarchy-group-header" style="background:rgba(245,158,11,0.06)">
+          <div class="hierarchy-group-header" style="background:color-mix(in srgb, var(--brand-warning) 6%, transparent)">
             ${renderAvatar(sa, 'sm')}
             <div class="hierarchy-group-title">${sa.name} <span style="font-size:0.72rem;font-family:var(--font-mono);color:var(--brand-secondary)">${sa.uniqueId}</span></div>
             <span class="badge badge-warning">SUB-ADMIN</span>
@@ -245,7 +247,7 @@
     const el = document.getElementById('unassigned-list');
     el.innerHTML = unassigned.length
       ? unassigned.map(m => `
-          <div style="display:flex;align-items:center;gap:var(--sp-2);padding:6px 10px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-full);font-size:0.78rem">
+          <div style="display:flex;align-items:center;gap:var(--sp-2);padding:6px 10px;background:color-mix(in srgb, var(--brand-danger) 6%, transparent);border:1px solid color-mix(in srgb, var(--brand-danger) 20%, transparent);border-radius:var(--radius-full);font-size:0.78rem">
             ${renderAvatar(m, 'sm')}
             <span>${m.name}</span>
           </div>`).join('')

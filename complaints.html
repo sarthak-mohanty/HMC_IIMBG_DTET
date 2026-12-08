@@ -103,7 +103,7 @@
     .form-group-toggle button.active {
       background: var(--brand-primary);
       color: white;
-      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-primary) 30%, transparent);
     }
     .filter-section {
       display: flex;
@@ -126,14 +126,16 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .badge-mess { background: rgba(99,102,241,0.12); color: #818cf8; }
+    .badge-mess { background: color-mix(in srgb, var(--brand-primary) 12%, transparent); color: var(--brand-primary); }
     .badge-laundary { background: rgba(236,72,153,0.12); color: #f472b6; }
     .badge-laundry { background: rgba(236,72,153,0.12); color: #f472b6; }
-    .badge-maintenance { background: rgba(245,158,11,0.12); color: #fbbf24; }
-    .badge-hostel { background: rgba(16,185,129,0.12); color: #34d399; }
-    .badge-administration { background: rgba(107,114,128,0.12); color: #9ca3af; }
-    .badge-hmc { background: rgba(139,92,246,0.12); color: #a78bfa; }
+    .badge-maintenance { background: color-mix(in srgb, var(--brand-warning) 12%, transparent); color: var(--brand-warning); }
+    .badge-hostel { background: color-mix(in srgb, var(--brand-success) 12%, transparent); color: var(--brand-success); }
+    .badge-administration { background: rgba(107,114,128,0.12); color: var(--text-muted); }
+    .badge-hmc { background: color-mix(in srgb, var(--brand-primary) 12%, transparent); color: var(--brand-primary); }
   </style>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -557,7 +559,7 @@
             </div>
           </div>
           <div class="card" style="padding: var(--sp-4) var(--sp-5); display: flex; align-items: center; gap: var(--sp-4)">
-            <div style="background: rgba(239, 68, 68, 0.12); color: var(--brand-danger); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
+            <div style="background: color-mix(in srgb, var(--brand-danger) 12%, transparent); color: var(--brand-danger); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
             <div>
@@ -566,7 +568,7 @@
             </div>
           </div>
           <div class="card" style="padding: var(--sp-4) var(--sp-5); display: flex; align-items: center; gap: var(--sp-4)">
-            <div style="background: rgba(16, 185, 129, 0.12); color: var(--brand-success); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
+            <div style="background: color-mix(in srgb, var(--brand-success) 12%, transparent); color: var(--brand-success); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <div>

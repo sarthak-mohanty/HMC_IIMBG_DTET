@@ -22,14 +22,16 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .badge-resolved { background: rgba(34, 197, 94, 0.12); color: #4ade80; }
-    .badge-pending { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
-    .badge-escalated { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+    .badge-resolved { background: color-mix(in srgb, var(--brand-success) 12%, transparent); color: var(--brand-success); }
+    .badge-pending { background: color-mix(in srgb, var(--brand-warning) 12%, transparent); color: var(--brand-warning); }
+    .badge-escalated { background: color-mix(in srgb, var(--brand-danger) 12%, transparent); color: var(--brand-danger); }
     
-    .badge-outage { background: rgba(239, 68, 68, 0.08); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.2); }
-    .badge-fault { background: rgba(245, 158, 11, 0.08); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.2); }
-    .badge-routine { background: rgba(59, 130, 246, 0.08); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.2); }
+    .badge-outage { background: color-mix(in srgb, var(--brand-danger) 8%, transparent); color: var(--brand-danger); border: 1px solid color-mix(in srgb, var(--brand-danger) 20%, transparent); }
+    .badge-fault { background: color-mix(in srgb, var(--brand-warning) 8%, transparent); color: var(--brand-warning); border: 1px solid color-mix(in srgb, var(--brand-warning) 20%, transparent); }
+    .badge-routine { background: color-mix(in srgb, var(--brand-primary) 8%, transparent); color: var(--brand-primary); border: 1px solid color-mix(in srgb, var(--brand-primary) 20%, transparent); }
   </style>
+  <link rel="stylesheet" href="css/hmc-skin.css">
+  <script type="module" src="js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -65,7 +67,7 @@
               </div>
             </div>
             <div class="card" style="flex:1; min-width:180px; padding: var(--sp-4) var(--sp-5); display: flex; align-items: center; gap: var(--sp-4)">
-              <div style="background: rgba(245, 158, 11, 0.12); color: #fbbf24; padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
+              <div style="background: color-mix(in srgb, var(--brand-warning) 12%, transparent); color: var(--brand-warning); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               </div>
               <div>
@@ -74,7 +76,7 @@
               </div>
             </div>
             <div class="card" style="flex:1; min-width:180px; padding: var(--sp-4) var(--sp-5); display: flex; align-items: center; gap: var(--sp-4)">
-              <div style="background: rgba(34, 197, 94, 0.12); color: var(--brand-success); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
+              <div style="background: color-mix(in srgb, var(--brand-success) 12%, transparent); color: var(--brand-success); padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
               <div>

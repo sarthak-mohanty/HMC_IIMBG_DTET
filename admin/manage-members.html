@@ -28,7 +28,7 @@
     .premium-form-control:focus {
       background: var(--bg-surface);
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 20%, transparent);
       outline: none;
     }
 
@@ -60,9 +60,11 @@
 
     .tab-btn.active {
       color: var(--brand-primary);
-      background: rgba(124, 58, 237, 0.12);
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
     }
   </style>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -254,7 +256,7 @@
           <!-- Student Detail Result -->
           <div id="student-search-result" class="hidden" style="padding:0 var(--sp-6) var(--sp-5)">
             <div style="border:1px solid var(--border-normal);border-radius:var(--radius-lg);overflow:hidden">
-              <div style="background:rgba(108,99,255,0.07);padding:var(--sp-4) var(--sp-5);display:flex;align-items:center;gap:var(--sp-4)">
+              <div style="background:color-mix(in srgb, var(--brand-primary) 7%, transparent);padding:var(--sp-4) var(--sp-5);display:flex;align-items:center;gap:var(--sp-4)">
                 <div id="search-result-avatar" style="width:52px;height:52px;border-radius:50%;background:var(--bg-glass);border:2px solid var(--border-normal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:var(--brand-primary)"></div>
                 <div style="flex:1">
                   <div style="font-weight:700;font-size:1rem" id="search-result-name">—</div>
@@ -285,7 +287,7 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
                   Upgrade to HMC
                 </button>
-                <button class="btn btn-sm" id="search-result-delete-btn" onclick="" style="background:rgba(239,68,68,0.12);color:var(--brand-danger);border:1px solid rgba(239,68,68,0.25)">
+                <button class="btn btn-sm" id="search-result-delete-btn" onclick="" style="background:color-mix(in srgb, var(--brand-danger) 12%, transparent);color:var(--brand-danger);border:1px solid color-mix(in srgb, var(--brand-danger) 25%, transparent)">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
                   Delete Account
                 </button>
@@ -438,7 +440,7 @@
         </div>
       </div>
 
-      <div style="margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);background:rgba(108,99,255,0.06);border-radius:var(--radius-md)">
+      <div style="margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);background:color-mix(in srgb, var(--brand-primary) 6%, transparent);border-radius:var(--radius-md)">
         <span style="font-size:0.78rem;color:var(--text-muted)">Unique ID / Title Preview: </span>
         <span style="font-family:var(--font-mono);color:var(--brand-primary);font-weight:700" id="id-preview">#HMC_27_XXX</span>
         <span style="color:var(--text-secondary);font-size:0.8rem;margin-left:12px;font-weight:600" id="title-preview">Mess Member</span>
@@ -521,7 +523,7 @@
           <label class="form-label" id="lbl-assigned-hostels">Assigned Hostel(s) *</label>
           
           <!-- Chief Warden notice -->
-          <div id="auth-hostel-all-notice" style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.25);border-radius:var(--radius-md);padding:10px 14px;font-size:0.82rem;color:var(--text-normal)">
+          <div id="auth-hostel-all-notice" style="background:color-mix(in srgb, var(--brand-primary) 8%, transparent);border:1px solid color-mix(in srgb, var(--brand-primary) 25%, transparent);border-radius:var(--radius-md);padding:10px 14px;font-size:0.82rem;color:var(--text-normal)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <strong>All Hostels:</strong> Chief Warden has full access to all residential buildings automatically.
           </div>
@@ -621,7 +623,7 @@
     <!-- Step 2: Review Summary -->
     <div id="promote-step-2" style="display:none">
       <h3 class="modal-title" style="margin-bottom:var(--sp-4)">Review Upgrade Details</h3>
-      <div style="background:rgba(108,99,255,0.07);border:1px solid rgba(108,99,255,0.2);border-radius:var(--radius-lg);padding:var(--sp-5);margin-bottom:var(--sp-4)">
+      <div style="background:color-mix(in srgb, var(--brand-primary) 7%, transparent);border:1px solid color-mix(in srgb, var(--brand-primary) 20%, transparent);border-radius:var(--radius-lg);padding:var(--sp-5);margin-bottom:var(--sp-4)">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)">
           <div>
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:2px">Student</div>
@@ -646,7 +648,7 @@
           </div>
         </div>
       </div>
-      <div style="display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);margin-bottom:var(--sp-5)">
+      <div style="display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);background:color-mix(in srgb, var(--brand-warning) 8%, transparent);border:1px solid color-mix(in srgb, var(--brand-warning) 25%, transparent);border-radius:var(--radius-md);margin-bottom:var(--sp-5)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-warning)" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span style="font-size:0.82rem;color:var(--text-secondary)">This will grant <strong id="review-name-warn"></strong> access to restricted HMC portal areas. You will be required to verify your identity in the next step.</span>
       </div>
@@ -670,7 +672,7 @@
           </button>
         </div>
       </div>
-      <div id="promote-auth-error" class="hidden" style="font-size:0.8rem;color:var(--brand-danger);margin-bottom:var(--sp-3);padding:var(--sp-2) var(--sp-3);background:rgba(239,68,68,0.08);border-radius:var(--radius-sm)"></div>
+      <div id="promote-auth-error" class="hidden" style="font-size:0.8rem;color:var(--brand-danger);margin-bottom:var(--sp-3);padding:var(--sp-2) var(--sp-3);background:color-mix(in srgb, var(--brand-danger) 8%, transparent);border-radius:var(--radius-sm)"></div>
       <div class="flex gap-3">
         <button class="btn btn-primary flex-1" id="promote-confirm-btn" onclick="submitUpgradeStudent()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -1038,7 +1040,7 @@
       }
 
       return `
-        <tr style="${isFrozen ? 'opacity:0.7;background:rgba(239,68,68,0.03)' : ''}">
+        <tr style="${isFrozen ? 'opacity:0.7;background:color-mix(in srgb, var(--brand-danger) 3%, transparent)' : ''}">
           <td>
             <div style="display:flex;align-items:center;gap:var(--sp-3)">
               ${renderAvatar(a, 'sm')}
@@ -1057,7 +1059,7 @@
               <button class="btn btn-icon" title="Edit Authority" onclick="openEditAuthorityModal('${a.uid}')">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
               </button>
-              <button class="btn btn-sm ${isFrozen ? 'btn-success' : 'btn-secondary'}" style="${isFrozen ? 'background:rgba(16,185,129,0.1);color:var(--brand-success);border:1px solid rgba(16,185,129,0.3)' : 'color:var(--brand-warning)'}" title="${isFrozen ? 'Unfreeze account' : 'Freeze account'}" onclick="handleToggleFreeze('${a.uid}', ${!isFrozen}, '${escapeHtml(a.name)}')">
+              <button class="btn btn-sm ${isFrozen ? 'btn-success' : 'btn-secondary'}" style="${isFrozen ? 'background:color-mix(in srgb, var(--brand-success) 10%, transparent);color:var(--brand-success);border:1px solid color-mix(in srgb, var(--brand-success) 30%, transparent)' : 'color:var(--brand-warning)'}" title="${isFrozen ? 'Unfreeze account' : 'Freeze account'}" onclick="handleToggleFreeze('${a.uid}', ${!isFrozen}, '${escapeHtml(a.name)}')">
                 ${isFrozen ? 'Unfreeze' : 'Freeze'}
               </button>
               <button class="btn btn-icon" title="Delete Authority account" onclick="handleDeleteAuthority('${a.uid}','${escapeHtml(a.name)}')" style="color:var(--brand-danger)">

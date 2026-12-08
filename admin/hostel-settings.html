@@ -48,7 +48,7 @@
     .premium-form-control:focus {
       background: var(--bg-surface);
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 20%, transparent);
       outline: none;
     }
     .list-item-pill {
@@ -74,6 +74,8 @@
       transform: scale(1.15);
     }
   </style>
+  <link rel="stylesheet" href="../css/hmc-skin.css">
+  <script type="module" src="../js/hmc-skin.js"></script>
 </head>
 <body>
 <div id="toast-container"></div>
