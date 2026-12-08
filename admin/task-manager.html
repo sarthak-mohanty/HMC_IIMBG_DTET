@@ -321,6 +321,9 @@
         ? categories.filter(c => c.name.toLowerCase().trim() === 'mess')
         : categories;
 
+      // Rebuild (not append): this setup can run more than once per page load
+      catSel.innerHTML    = '<option value="">Select category…</option>';
+      catFilter.innerHTML = '<option value="">All Categories</option>';
       filteredCategories.forEach(c => {
         catSel.innerHTML    += `<option value="${c.name}">${c.name}</option>`;
         catFilter.innerHTML += `<option value="${c.name}">${c.name}</option>`;

@@ -72,12 +72,16 @@ mainAuth.currentUser = wrapUser(readStoredUser(), mainAuth);
 let readyResolve;
 const mainReady = new Promise(r => { readyResolve = r; });
 supabase.auth.onAuthStateChange((event, session) => {
+  // A restored session can arrive as SIGNED_IN before INITIAL_SESSION. Listeners are
+  // told once per user change (like Firebase), so the second event doesn't re-run page setup.
   if (event === 'INITIAL_SESSION') {
     mainAuth._ready = true;
-    mainAuth._setUser(session?.user || null, 'force');
+    mainAuth._setUser(session?.user || null, true);
     readyResolve();
   } else if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_DELETED') {
+    mainAuth._ready = true;
     mainAuth._setUser(session?.user || null, true);
+    readyResolve();
   } else if (event === 'USER_UPDATED' || event === 'TOKEN_REFRESHED') {
     mainAuth._setUser(session?.user || null, false);
   }

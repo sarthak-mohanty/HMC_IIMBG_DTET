@@ -167,6 +167,10 @@
     // Listen to messages
     msgUnsubscribe = listenToMessages(room.id, currentUser, (messages) => {
       renderMessages(messages);
+      // Keep the room list preview in step with the newest message
+      const last = messages[messages.length - 1];
+      const prev = document.getElementById(`last-msg-${room.id}`);
+      if (last && prev && room.type !== 'inbox') prev.textContent = `${last.senderName || ''}: ${last.content || ''}`.slice(0, 70);
     });
   };
 

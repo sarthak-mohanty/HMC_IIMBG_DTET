@@ -553,12 +553,13 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { markPassUsed, getEventPasses } from '../js/events.js';
+    import { verifyAndUsePass, getEventPasses, getCampusEvent } from '../js/events.js';
 
     // ── Globals ──────────────────────────────────────────────────
     const params   = new URLSearchParams(window.location.search);
     const eventId  = params.get('eventId') || null;
     let   passMode = params.get('type') === 'meal' ? 'meal' : 'gate';
+    let   eventName = '';
 
     // ── On Load ──────────────────────────────────────────────────
     window.addEventListener('DOMContentLoaded', () => {
@@ -567,6 +568,9 @@
 
       if (eventId) {
         document.getElementById('eventBadge').textContent = `Event: ${eventId}`;
+        getCampusEvent(eventId).then(ev => {
+          if (ev && ev.title) { eventName = ev.title; document.getElementById('eventBadge').textContent = `Event: ${ev.title}`; }
+        }).catch(() => {});
       } else {
         document.getElementById('eventBadge').textContent = 'No event selected';
         showToast('No eventId in URL. Scanning in demo mode.', 4000);
@@ -597,15 +601,15 @@
       hideAllResults();
 
       try {
-        const collection = passMode === 'meal' ? 'meal_passes' : 'gate_passes';
-        const result = await markPassUsed(eventId, collection, passId);
+        const result = await verifyAndUsePass(eventId, passMode, passId);
+        if (eventName) result.eventName = eventName;
 
         if (result.alreadyUsed) {
           // Show warning state
           document.getElementById('warningName').textContent = result.holderName || passId;
           document.getElementById('warningMeta').innerHTML  = buildChips(result, 'warning');
           document.getElementById('warningUsedAt').textContent =
-            result.usedAt ? new Date(result.usedAt.seconds * 1000).toLocaleString() : 'Unknown';
+            result.usedAt ? (typeof result.usedAt.toDate === 'function' ? result.usedAt.toDate() : new Date((result.usedAt.seconds || 0) * 1000)).toLocaleString() : 'Unknown';
           document.getElementById('resultWarning').classList.add('visible');
         } else if (result.success) {
           // Show success state

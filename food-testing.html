@@ -871,7 +871,8 @@
   // Modal full image view popup
   window.viewFullImagePopup = function(imgSrc) {
     const win = window.open('', '_blank');
-    win.document.write(`<html><body style="margin:0;background:var(--text-primary);display:flex;align-items:center;justify-content:center;height:100vh"><img src="${imgSrc}" style="max-width:95%;max-height:95%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.5)"></body></html>`);
+    if (!win) { showToast('Your browser blocked the pop-up window. Allow pop-ups for this site and try again.', 'error'); return; }
+    win.document.write(`<html><body style="margin:0;background:black;display:flex;align-items:center;justify-content:center;height:100vh"><img src="${imgSrc}" style="max-width:95%;max-height:95%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.5)"></body></html>`);
     win.document.close();
   };
 

@@ -897,6 +897,16 @@ html:not([data-theme]) ::selection { background: #9BE05A; color: #161816; }
 :root[data-theme] .chat-room-item.active { background: var(--surface-2) !important; }
 :root[data-theme] .chat-room-icon { background: var(--surface) !important; border-color: var(--line) !important; border-radius: 999px !important; }
 :root[data-theme] .chat-main .empty-state, :root[data-theme] .chat-messages .empty-state { background: none !important; }
+/* phones: room list on top (short, scrollable), the open conversation gets the full width */
+@media (max-width: 768px) {
+  :root[data-theme] .chat-layout { flex-direction: column; }
+  :root[data-theme] .chat-sidebar {
+    width: 100% !important; max-height: 34vh; flex-shrink: 0;
+    border-right: 0 !important; border-bottom: 1px solid var(--line) !important;
+    padding-top: 56px; /* clears the floating menu button */
+  }
+  :root[data-theme] .chat-main { flex: 1; min-height: 0; min-width: 0; width: 100%; }
+}
 :root[data-theme] .message.own .message-bubble { background: var(--ink) !important; color: var(--on-ink) !important; border: 0 !important; border-radius: 18px 18px 6px 18px !important; }
 :root[data-theme] .message.other .message-bubble { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 18px 18px 18px 6px !important; }
 

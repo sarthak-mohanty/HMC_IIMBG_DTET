@@ -108,27 +108,40 @@ export function closeModal(id) {
 }
 
 /** Format a Firestore Timestamp or Date to readable string */
+/** Turn a Timestamp, Date, ISO string or millis into a Date. A pending
+ *  serverTimestamp() (data that was just written) counts as "now". */
+function toJsDate(ts) {
+  if (ts && typeof ts.toDate === 'function') return ts.toDate();
+  if (ts && ts._json && ts._json.__op === 'serverTimestamp') return new Date();
+  const d = new Date(ts);
+  return isNaN(d.getTime()) ? null : d;
+}
+
 export function formatDate(ts) {
   if (!ts) return '—';
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const d = toJsDate(ts);
+  if (!d) return '—';
   return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 export function formatDateTime(ts) {
   if (!ts) return '—';
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const d = toJsDate(ts);
+  if (!d) return '—';
   return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
 export function formatTime(ts) {
   if (!ts) return '';
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const d = toJsDate(ts);
+  if (!d) return '';
   return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 }
 
 export function timeAgo(ts) {
   if (!ts) return '';
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const d = toJsDate(ts);
+  if (!d) return '';
   const diff = Date.now() - d.getTime();
   const mins = Math.floor(diff / 60000);
   if (mins < 1)   return 'just now';

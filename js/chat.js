@@ -37,6 +37,17 @@ export async function getChatRooms(currentUser) {
     }
   }
 
+  // Attach each room's last-message preview (stored on the room doc by sendMessage)
+  await Promise.all(rooms.filter(r => r.type !== 'inbox').map(async r => {
+    try {
+      const snap = await getDoc(doc(db, 'chatRooms', r.id));
+      if (snap.exists() && snap.data().lastMessage) {
+        const d = snap.data();
+        r.lastMessage = d.lastSender ? `${d.lastSender}: ${d.lastMessage}` : d.lastMessage;
+      }
+    } catch (e) { /* preview is optional */ }
+  }));
+
   return rooms;
 }
 

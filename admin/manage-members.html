@@ -703,6 +703,7 @@
     EmailAuthProvider, reauthenticateWithCredential
   } from "../js/db/auth.js";
 
+  window.closeModal = closeModal; // used by inline onclick handlers
   // Inject sidebar
   document.getElementById('sidebar-container').innerHTML = renderSidebar('manage-members.html');
   initSidebarTheme();

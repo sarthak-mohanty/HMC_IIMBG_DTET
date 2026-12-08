@@ -324,6 +324,7 @@ import {
   collection, getDocs, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, orderBy, query, where
 } from '../js/db/firestore.js';
 
+  window.showToast = showToast; // used by inline onclick handlers
 document.getElementById('sidebar-container').innerHTML = renderSidebar('events-portal.html');
 initSidebarTheme();
 

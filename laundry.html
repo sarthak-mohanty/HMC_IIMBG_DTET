@@ -697,6 +697,7 @@ import {
   collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, where, orderBy 
 } from "./js/db/firestore.js";
 
+  window.loadPreviousLogs = loadPreviousLogs; // used by inline onclick handlers
 document.getElementById('sidebar-container').innerHTML = renderSidebar('laundry.html');
 initSidebarTheme();
 
@@ -1781,7 +1782,10 @@ async function loadPreviousLogs() {
     snap.forEach(d => allLogsCache.push({ id: d.id, ...d.data() }));
     allLogsCache.sort((a, b) => new Date(b.deliveredAt || b.completedAt || b.date || 0) - new Date(a.deliveredAt || a.completedAt || a.date || 0));
 
-    const deliveredList = allLogsCache.filter(l => l.status === 'Delivered' || (l.roomEntries && l.roomEntries.every(r => r.status === 'Delivered')));
+    const month = monthFilterInput ? monthFilterInput.value : ''; // "YYYY-MM"
+    const deliveredList = allLogsCache
+      .filter(l => l.status === 'Delivered' || (l.roomEntries && l.roomEntries.every(r => r.status === 'Delivered')))
+      .filter(l => !month || String(l.date || '').startsWith(month));
     renderDeliveredLogRows(deliveredList);
   } catch (err) {
     if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="color:var(--brand-danger);text-align:center;padding:var(--sp-6)">Error loading delivered logs: ${err.message}</td></tr>`;

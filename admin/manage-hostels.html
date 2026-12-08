@@ -621,6 +621,7 @@
     query, orderBy, where, setDoc, getDoc, deleteField
   } from "../js/db/firestore.js";
 
+  window.renderSearchResults = renderSearchResults; // used by inline onclick handlers
   document.getElementById('sidebar-container').innerHTML = renderSidebar('manage-hostels.html');
   initSidebarTheme();
 
@@ -702,6 +703,13 @@
     } catch(err) {
       console.warn('Search index load failed:', err.message);
     }
+  }
+
+  // Re-read students and re-run whatever is typed in the search box (after deletes/clears)
+  async function refreshStudentSearch() {
+    await loadAllStudentsForSearch();
+    const box = document.getElementById('student-search-input');
+    if (box && box.value.trim()) window.runStudentSearch(box.value);
   }
 
   window.runStudentSearch = function(term) {
@@ -1291,6 +1299,7 @@
       if (currentRoomsHostel && currentRoomsHostel.id === targetHostel.id) {
         renderRoomsGrid();
       }
+      refreshStudentSearch();
     } catch (err) {
       showToast('Error clearing student data: ' + err.message, 'error');
     }
@@ -1815,6 +1824,7 @@
       await deleteDoc(doc(db, 'hostels', id));
       showToast(`Hostel "${name}" deleted.`, 'info');
       await loadHostels();
+      refreshStudentSearch();
     } catch (err) {
       showToast('Error deleting hostel: ' + err.message, 'error');
     }

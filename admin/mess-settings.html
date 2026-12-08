@@ -419,6 +419,7 @@
     const url = getFeedbackFormUrl();
     const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
     const win = window.open('', '_blank', 'width=600,height=650');
+    if (!win) { showToast('Your browser blocked the pop-up window. Allow pop-ups for this site and try again.', 'error'); return; }
     win.document.write(`
       <!DOCTYPE html>
       <html>

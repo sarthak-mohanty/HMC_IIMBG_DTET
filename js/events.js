@@ -122,8 +122,25 @@ export async function createPass(eventId, type, data) {
   });
 }
 
+const passCollection = type => (type === 'meal' || type === 'meal_passes') ? 'meal_passes' : 'gate_passes';
+
+// Scanner check: looks the pass up, then marks it used only if it is valid and unused.
+// Returns { success } | { alreadyUsed, usedAt } and throws a 'not-found' error for unknown codes.
+export async function verifyAndUsePass(eventId, type, passId) {
+  const ref = doc(db, EVENTS_COL, eventId, passCollection(type), passId);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    const err = new Error('Pass not found'); err.code = 'not-found'; throw err;
+  }
+  const pass = snap.data();
+  const info = { holderName: pass.holderName, passType: pass.type || (passCollection(type) === 'meal_passes' ? 'meal' : 'gate'), mealType: pass.mealType };
+  if (pass.used) return { ...info, alreadyUsed: true, usedAt: pass.usedAt || null };
+  await updateDoc(ref, { used: true, usedAt: serverTimestamp() });
+  return { ...info, success: true };
+}
+
 export async function markPassUsed(eventId, type, passId) {
-  const col = type === 'meal' ? 'meal_passes' : 'gate_passes';
+  const col = passCollection(type);
   await updateDoc(doc(db, EVENTS_COL, eventId, col, passId), {
     used: true,
     usedAt: serverTimestamp()

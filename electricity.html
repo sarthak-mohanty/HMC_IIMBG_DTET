@@ -184,6 +184,7 @@
     doc, getDoc, setDoc, collection, getDocs, addDoc, updateDoc, serverTimestamp 
   } from "./js/db/firestore.js";
 
+  window.openModal = openModal; // used by inline onclick handlers
   document.getElementById('sidebar-container').innerHTML = renderSidebar('electricity.html');
   initSidebarTheme();
 
