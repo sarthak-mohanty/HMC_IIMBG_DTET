@@ -1,0 +1,5 @@
+# Netlify configuration for the HMC Portal.
+# Site build/publish settings are added in the hosting step.
+
+[functions]
+  directory = "netlify/functions"
