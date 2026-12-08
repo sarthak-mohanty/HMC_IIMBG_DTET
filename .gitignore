@@ -23,3 +23,7 @@ local-db/
 supabase/.seed-logins.md
 supabase/.seed-logins.json
 supabase/.temp/
+
+# Editor / local tool settings
+.idea/
+.claude/
