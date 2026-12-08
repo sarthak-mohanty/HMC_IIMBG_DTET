@@ -15,7 +15,14 @@ Progress:
 - [x] Step 5: import switch applied (91 lines in 33 files). **The app now runs on Supabase.** All 34 pages were checked as admin, plus the student pages as Dhairya. A student is redirected away from admin pages. A complaint filed through the real UI was saved, then deleted. The production build passes.
   - Fixed 2 bugs that already existed in the app: `food-testing.html` (`u` undefined in track records) and `student-dashboard.html` (`formatDate` not imported).
 - [x] Step 9b: keep-alive is a **Netlify Scheduled Function** (`netlify/functions/supabase-keepalive.mjs`, daily at 06:00 UTC), not GitHub Actions. That needs no access to the GitHub repo and never gets auto-disabled. Tested: a live call to `keepalive()` succeeds, it retries on network errors, and it fails loudly on a bad key. Netlify's bundler reads the schedule. **It goes live with the hosting deploy** (needs Netlify env vars `SUPABASE_URL` and `SUPABASE_ANON_KEY`).
-- [ ] Step 10: move hosting to **Netlify** (CLI already logged in), set the env vars, and point the Android app (`capacitor.config.json` `server.url`) at it
+- [x] Step 10a: **Live on Netlify: https://hmc-iimbg-portal.netlify.app** (site `hmc-iimbg-portal`, team sarthak0198).
+  - Deploy with `npm run build && npx netlify deploy --prod --dir dist --functions netlify/functions`.
+  - Env vars SUPABASE_URL and SUPABASE_ANON_KEY are set, and the keep-alive function is deployed.
+  - Checked: all 34 pages return 200 and Supabase Auth is reachable from the live domain.
+  - Fixed along the way: `chat.html` was missing from the Vite build inputs, and the favicon path.
+- [x] Step 10b: Supabase Auth Site URL set to https://hmc-iimbg-portal.netlify.app, with redirect `https://hmc-iimbg-portal.netlify.app/**` (localhost entries kept for development)
+- [x] Logins: easy-to-remember passwords (the pattern is kept only in the local, gitignored `supabase/.seed-logins.md`), and the owner account Sarthak Mohanty (HMC Head, `#HMC_27_009`) was added. Use `node scripts/seed-supabase.mjs --logins-only` to change logins without resetting data; set `HMC_SEED_PASSWORD_SUFFIX` to switch everyone to a new "<FirstName><suffix>" pattern.
+- [ ] Step 10c: point the Android app (`capacitor.config.json` `server.url`) at the Netlify URL and rebuild
 
 ## 1. What the app uses Firebase for today
 

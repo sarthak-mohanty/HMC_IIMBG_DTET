@@ -34,6 +34,7 @@ export default defineConfig({
         hygieneClean: resolve(import.meta.dirname, 'hygiene-clean.html'),
         electricity: resolve(import.meta.dirname, 'electricity.html'),
         verifySetup: resolve(import.meta.dirname, 'verify-setup.html'),
+        chat: resolve(import.meta.dirname, 'chat.html'),
         
         // Admin Pages
         adminDepartments: resolve(import.meta.dirname, 'admin/departments.html'),

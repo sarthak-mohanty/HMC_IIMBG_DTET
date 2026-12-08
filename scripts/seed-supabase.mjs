@@ -31,6 +31,7 @@ const ADMINS = [
   { key: 'ahan', name: 'Ahan', post: 'Head', category: 'content' },
   { key: 'marshal', name: 'Marshal', post: 'Head', category: 'events' },
   { key: 'sneha', name: 'Sneha Rajput', post: 'Head', category: 'hmc' },
+  { key: 'sarthak', name: 'Sarthak Mohanty', post: 'Head', category: 'hmc' },
 ];
 const STUDENTS = [
   { key: 'dhairya', name: 'Dhairya', roll: 'MBA25-041', hostelId: 'h1', hostelName: 'Hostel 1', roomNo: 'G-04' },
@@ -44,7 +45,14 @@ const ts = iso => ({ __type: 'timestamp', value: new Date(iso).toISOString() });
 const NOW = { __op: 'serverTimestamp' };
 const daysAgo = n => new Date(Date.now() - n * 864e5);
 const dateStr = d => d.toISOString().slice(0, 10);
-const genPassword = () => 'Hmc-' + crypto.randomBytes(6).toString('base64url') + '9';
+// Passwords never live in this (public) repo:
+//  • existing ones are reused from the gitignored supabase/.seed-logins.json
+//  • set HMC_SEED_PASSWORD_SUFFIX to give everyone "<FirstName><suffix>" (easy to remember)
+//  • otherwise new people get a random password
+const PASSWORD_SUFFIX = process.env.HMC_SEED_PASSWORD_SUFFIX || '';
+const passwordFor = (p, previous) => PASSWORD_SUFFIX ? `${p.name.split(' ')[0]}${PASSWORD_SUFFIX}`
+  : previous || 'Hmc-' + crypto.randomBytes(6).toString('base64url') + '9';
+const LOGINS_ONLY = process.argv.includes('--logins-only'); // update logins + add new people, keep all other data
 
 async function api(pathname, { method = 'POST', body, token } = {}) {
   const r = await fetch(URL_ + pathname, {
@@ -57,11 +65,21 @@ async function api(pathname, { method = 'POST', body, token } = {}) {
   return { ok: r.ok, status: r.status, json };
 }
 
-async function ensureLogin(email, password) {
+// Signs up (new person) or signs in, then moves the account to `password` if it used an older one.
+async function ensureLogin(email, password, previousPassword) {
   let r = await api('/auth/v1/signup', { body: { email, password } });
-  if (r.ok && r.json?.access_token) return { uid: r.json.user.id, token: r.json.access_token };
-  r = await api('/auth/v1/token?grant_type=password', { body: { email, password } });
-  if (r.ok && r.json?.access_token) return { uid: r.json.user.id, token: r.json.access_token };
+  if (r.ok && r.json?.access_token) return { uid: r.json.user.id, token: r.json.access_token, created: true };
+  for (const pw of [password, previousPassword].filter(Boolean)) {
+    r = await api('/auth/v1/token?grant_type=password', { body: { email, password: pw } });
+    if (r.ok && r.json?.access_token) {
+      const token = r.json.access_token;
+      if (pw !== password) {
+        const u = await api('/auth/v1/user', { method: 'PUT', token, body: { password } });
+        if (!u.ok) throw new Error(`password change failed for ${email}: ${u.status} ${JSON.stringify(u.json)}`);
+      }
+      return { uid: r.json.user.id, token, created: false };
+    }
+  }
   throw new Error(`login failed for ${email}: ${r.status} ${JSON.stringify(r.json)}`);
 }
 
@@ -78,17 +96,19 @@ const saved = fs.existsSync(LOGINS_JSON) ? JSON.parse(fs.readFileSync(LOGINS_JSO
 const people = {};
 for (const p of [...ADMINS.map(a => ({ ...a, role: 'admin' })), ...STUDENTS.map(s => ({ ...s, role: 'student' }))]) {
   const email = emailOf(p.key);
-  const password = saved[p.key]?.password || genPassword();
-  const { uid, token } = await ensureLogin(email, password);
-  people[p.key] = { ...p, email, password, uid, token };
-  console.log(`login ok  ${p.role.padEnd(7)} ${email}`);
+  const password = passwordFor(p, saved[p.key]?.password);
+  const { uid, token, created } = await ensureLogin(email, password, saved[p.key]?.password);
+  people[p.key] = { ...p, email, password, uid, token, created };
+  console.log(`login ok  ${p.role.padEnd(7)} ${email}${created ? '  (new)' : ''}`);
 }
 fs.writeFileSync(LOGINS_JSON, JSON.stringify(Object.fromEntries(
   Object.entries(people).map(([k, p]) => [k, { name: p.name, role: p.role, email: p.email, password: p.password, uid: p.uid }])), null, 2));
 fs.writeFileSync(LOGINS_MD, [
   '# HMC Portal: dummy logins (local only, gitignored)', '',
+  'Live site: https://hmc-iimbg-portal.netlify.app', '',
+  '**Your login:** Sarthak Mohanty (HMC Head, admin), first row below.', '',
   '| Name | Role | Post / Roll | Email | Password |', '|---|---|---|---|---|',
-  ...Object.values(people).map(p => `| ${p.name} | ${p.role} | ${p.post ? `${p.post} (${p.category})` : p.roll} | ${p.email} | \`${p.password}\` |`),
+  ...[people.sarthak, ...Object.values(people).filter(p => p.key !== 'sarthak')].map(p => `| ${p.name} | ${p.role} | ${p.post ? `${p.post} (${p.category})` : p.roll} | ${p.email} | \`${p.password}\` |`),
   '',
 ].join('\n'));
 
@@ -109,8 +129,10 @@ const userDoc = (a, i) => ({
   trackRecord: { assigned: 3 + i, completed: 2 + (i % 3), avgRating: 4 + (i % 2) * 0.5, ratings: [4, 5] },
   createdAt: NOW,
 });
-await commit(admin.token, [set('users', admin.uid, userDoc(admin, 0))]);
-await commit(admin.token, [set('meta', 'setup', { adminCreated: true, adminUid: admin.uid })]);
+if (!LOGINS_ONLY) {
+  await commit(admin.token, [set('users', admin.uid, userDoc(admin, 0))]);
+  await commit(admin.token, [set('meta', 'setup', { adminCreated: true, adminUid: admin.uid })]);
+}
 
 // ── 3. Everything else, as the admin ────────────────────────────────────────
 const W = [];
@@ -333,7 +355,14 @@ W.push(set('chatrooms', 'global', { name: 'HMC Global', type: 'global', lastMess
 // Audit logs and chat messages can never be edited (same as firestore.rules), so on
 // re-runs they are created only if missing; everything else is overwritten.
 const CREATE_ONLY = new Set(['audit_logs', 'chatrooms__messages']);
-const clean = JSON.parse(JSON.stringify(W)); // strips undefined values
+let clean = JSON.parse(JSON.stringify(W)); // strips undefined values
+if (LOGINS_ONLY) {
+  // Only add records for people created in this run (+ the ID counter); leave all other data alone.
+  const fresh = Object.values(people).filter(p => p.created);
+  const ids = new Set(fresh.flatMap(p => [p.uid, p.uniqueId, `cm_${p.key}`, `hs_${p.key}`]));
+  clean = clean.filter(w => w.table === 'counters' || ids.has(w.id));
+  console.log(`logins-only: writing ${clean.length} records for ${fresh.map(p => p.name).join(', ') || 'nobody new'}`);
+}
 await commit(admin.token, clean.filter(w => !CREATE_ONLY.has(w.table)));
 for (const w of clean.filter(w => CREATE_ONLY.has(w.table))) {
   try { await commit(admin.token, [{ ...w, op: 'create' }]); }

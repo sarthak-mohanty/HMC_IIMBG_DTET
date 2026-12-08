@@ -1,5 +1,17 @@
 # Netlify configuration for the HMC Portal.
-# Site build/publish settings are added in the hosting step.
+# Deploys are made from this machine with the Netlify CLI:
+#   npm run build && npx netlify deploy --prod
+# (js/db/supabase-config.js is gitignored, so the build needs a local copy.)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
 
 [functions]
   directory = "netlify/functions"
+
+# Pages must not be cached, so new deploys show up right away (same as firebase.json)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate, max-age=0"

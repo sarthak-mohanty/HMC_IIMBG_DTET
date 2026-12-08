@@ -27,3 +27,4 @@ supabase/.temp/
 # Editor / local tool settings
 .idea/
 .claude/
+.netlify/
