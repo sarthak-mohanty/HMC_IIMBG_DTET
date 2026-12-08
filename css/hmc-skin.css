@@ -749,6 +749,11 @@
   padding: 12px 14px !important;
   transition: background-color var(--t-base) var(--ease-out);
 }
+/* name + time row: the time drops under the name when a cell is narrow (tablets, ~800px) */
+:root[data-theme] #today-menu-container > div > div > div:first-child {
+  flex-wrap: wrap; column-gap: 8px; row-gap: 2px;
+}
+:root[data-theme] #today-menu-container > div > div > div:first-child > span:last-child { white-space: nowrap; }
 :root[data-theme] #today-menu-container > div > div > div:first-child > span:first-child {
   text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important;
   font-size: 13.5px !important; font-weight: 600 !important;
