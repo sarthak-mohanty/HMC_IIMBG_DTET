@@ -15,6 +15,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { supabaseConfig } from '../js/db/supabase-config.js';
+import { HOSTELS, hostelOf, hostelDoc } from './hostels.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const LOGINS_JSON = path.join(ROOT, 'supabase/.seed-logins.json');
@@ -23,20 +24,25 @@ const { url: URL_, anonKey: KEY } = supabaseConfig;
 
 // ── People ──────────────────────────────────────────────────────────────────
 const ADMINS = [
-  { key: 'priyadarshini', name: 'Priyadarshini', post: 'Chairperson', category: 'hmc' },
-  { key: 'rahul', name: 'Rahul Rai', post: 'Head', category: 'mess' },
-  { key: 'shiv', name: 'Shiv', post: 'Head', category: 'hostel' },
-  { key: 'shobit', name: 'Shobit', post: 'Head', category: 'laundry' },
-  { key: 'aakib', name: 'Aakib', post: 'Head', category: 'maintenance' },
-  { key: 'ahan', name: 'Ahan', post: 'Head', category: 'content' },
-  { key: 'marshal', name: 'Marshal', post: 'Head', category: 'events' },
-  { key: 'sneha', name: 'Sneha Rajput', post: 'Head', category: 'hmc' },
-  { key: 'sarthak', name: 'Sarthak Mohanty', post: 'Head', category: 'hmc' },
+  { key: 'priyadarshini', name: 'Priyadarshini', post: 'Chairperson', category: 'hmc', hostelId: 'h3', roomNo: '105' },
+  { key: 'rahul', name: 'Rahul Rai', post: 'Head', category: 'mess', hostelId: 'h1', roomNo: '112' },
+  { key: 'shiv', name: 'Shiv', post: 'Head', category: 'hostel', hostelId: 'h2', roomNo: '204' },
+  { key: 'shobit', name: 'Shobit', post: 'Head', category: 'laundry', hostelId: 'h1', roomNo: '118' },
+  { key: 'aakib', name: 'Aakib', post: 'Head', category: 'maintenance', hostelId: 'h2', roomNo: '210' },
+  { key: 'ahan', name: 'Ahan', post: 'Head', category: 'content', hostelId: 'h1', roomNo: '305' },
+  { key: 'marshal', name: 'Marshal', post: 'Head', category: 'events', hostelId: 'h2', roomNo: '312' },
+  { key: 'sneha', name: 'Sneha Rajput', post: 'Head', category: 'hmc', hostelId: 'h3', roomNo: '208' },
+  { key: 'sarthak', name: 'Sarthak Mohanty', post: 'Head', category: 'hmc', hostelId: 'h1', roomNo: '220' },
 ];
 const STUDENTS = [
-  { key: 'dhairya', name: 'Dhairya', roll: 'MBA25-041', hostelId: 'h1', hostelName: 'Hostel 1', roomNo: 'G-04' },
-  { key: 'divyanshu', name: 'Divyanshu', roll: 'MBA25-057', hostelId: 'h2', hostelName: 'Hostel 2', roomNo: '1-12' },
+  { key: 'dhairya', name: 'Dhairya', roll: 'MBA/9101/11', hostelId: 'h1', roomNo: '108' },
+  { key: 'divyanshu', name: 'Divyanshu', roll: 'MBA/9102/11', hostelId: 'h2', roomNo: '115' },
 ];
+// Real roll numbers (MBA/XXXX/11) for the demo people come from the gitignored
+// supabase/.students.json when it exists; otherwise placeholders are used.
+const STUDENTS_FILE = path.join(ROOT, 'supabase/.students.json');
+const DEMO_ROLLS = fs.existsSync(STUDENTS_FILE) ? JSON.parse(fs.readFileSync(STUDENTS_FILE, 'utf8')).demoRolls || {} : {};
+[...ADMINS, ...STUDENTS].forEach(p => { p.hostelName = hostelOf(p.hostelId).name; p.roll = DEMO_ROLLS[p.key] || p.roll; });
 const emailOf = k => `${k}.demo@iimbg.ac.in`;
 const GRAD = 2027;
 
@@ -125,6 +131,7 @@ const userDoc = (a, i) => ({
   title: `${a.category === 'hmc' ? 'HMC' : a.category[0].toUpperCase() + a.category.slice(1)} ${a.post}`,
   dob: `2001-0${(i % 9) + 1}-1${i}`, contact: `+91 90000 000${String(i + 1).padStart(2, '0')}`,
   graduationYear: GRAD, supervisorId: i === 0 ? null : admin.uid, profilePicUrl: null,
+  hostelName: a.hostelName, hostelId: a.hostelId, roomNo: a.roomNo,
   isCurrent: true, accessRevoked: false,
   trackRecord: { assigned: 3 + i, completed: 2 + (i % 3), avgRating: 4 + (i % 2) * 0.5, ratings: [4, 5] },
   createdAt: NOW,
@@ -149,21 +156,18 @@ S.forEach(s => W.push(set('users', s.uid, {
 })));
 
 // hostels + students
-const HOSTELS = [
-  { id: 'h1', name: 'Hostel 1', code: 'H1', rooms: 120, floors: 4 },
-  { id: 'h2', name: 'Hostel 2', code: 'H2', rooms: 120, floors: 4 },
-  { id: 'h3', name: 'Girls Hostel', code: 'GH', rooms: 80, floors: 3 },
-];
-HOSTELS.forEach(h => W.push(set('hostels', h.id, { name: h.name, code: h.code, rooms: h.rooms, floors: h.floors, createdAt: daysAgo(120).toISOString() })));
+HOSTELS.forEach(h => W.push(set('hostels', h.id, hostelDoc(h, daysAgo(120).toISOString()))));
 const HS = [
   ...S.map(s => ({ id: `hs_${s.key}`, hostelId: s.hostelId, roomNo: s.roomNo, rollNo: s.roll, name: s.name, email: s.email })),
-  { id: 'hs_aarav', hostelId: 'h1', roomNo: 'G-05', rollNo: 'MBA25-012', name: 'Aarav Mehta', email: 'aarav.demo@iimbg.ac.in' },
-  { id: 'hs_isha', hostelId: 'h3', roomNo: '2-07', rollNo: 'MBA25-088', name: 'Isha Verma', email: 'isha.demo@iimbg.ac.in' },
-  { id: 'hs_kabir', hostelId: 'h2', roomNo: '1-13', rollNo: 'MBA25-063', name: 'Kabir Singh', email: 'kabir.demo@iimbg.ac.in' },
+  // every login is on the roster so their profile shows hostel + room
+  ...A.map((a, i) => ({ id: `hs_${a.key}`, hostelId: a.hostelId, roomNo: a.roomNo, rollNo: a.roll || `MBA/${9001 + i}/11`, name: a.name, email: a.email })),
+  { id: 'hs_aarav', hostelId: 'h1', roomNo: '109', rollNo: 'MBA/9201/11', name: 'Aarav Mehta', email: 'aarav.demo@iimbg.ac.in' },
+  { id: 'hs_isha', hostelId: 'h3', roomNo: '207', rollNo: 'MBA/9202/11', name: 'Isha Verma', email: 'isha.demo@iimbg.ac.in' },
+  { id: 'hs_kabir', hostelId: 'h2', roomNo: '116', rollNo: 'MBA/9203/11', name: 'Kabir Singh', email: 'kabir.demo@iimbg.ac.in' },
 ];
 HS.forEach((h, i) => {
-  const hostel = HOSTELS.find(x => x.id === h.hostelId);
-  W.push(set('hostel_students', h.id, { ...h, id: undefined, hostelName: hostel.name, hostelCode: hostel.code, batch: GRAD - 2, mobile: `+91 90000 100${i}`, importedAt: daysAgo(100).toISOString() }));
+  const hostel = hostelOf(h.hostelId);
+  W.push(set('hostel_students', h.id, { ...h, id: undefined, hostelName: hostel.name, hostelCode: hostel.code, batch: GRAD - 2, mobile: `+91 90000 1${String(i).padStart(2, '0')}`, importedAt: daysAgo(100).toISOString() }));
 });
 
 // meta (based on the real public meta docs)
@@ -234,7 +238,7 @@ A.forEach((a, i) => W.push(set('committee', `cm_${a.key}`, {
 // notices
 [
   ['Mess timings during exams', 'mess', 'urgent', true, 'Dinner will be served till 11 PM during mid-terms.'],
-  ['Water cooler maintenance in Hostel 1', 'hostel', 'normal', false, 'Coolers on the 2nd floor will be serviced on Saturday 10 AM–1 PM.'],
+  ['Water cooler maintenance in TILAK', 'hostel', 'normal', false, 'Coolers on the 2nd floor will be serviced on Saturday 10 AM–1 PM.'],
   ['Laundry collection rescheduled', 'laundry', 'normal', false, 'This week\'s laundry pickup moves to Thursday.'],
   ['HMC Town Hall', 'general', 'normal', true, 'All residents are invited to the HMC town hall in the auditorium.'],
 ].forEach(([title, category, priority, isPinned, content], i) => W.push(set('notices', `nt_${i}`, {
@@ -246,7 +250,7 @@ A.forEach((a, i) => W.push(set('committee', `cm_${a.key}`, {
 // complaints
 [
   [S[0], 'complaint', 'mess', 'Food in the dinner line was cold on Monday.', 'unresolved'],
-  [S[1], 'complaint', 'hostel', 'Tube light in room 1-12 is flickering.', 'resolved'],
+  [S[1], 'complaint', 'hostel', 'Tube light in room 115 is flickering.', 'resolved'],
   [S[0], 'feedback', 'laundry', 'Laundry was delivered on time, thank you!', 'resolved'],
   [S[1], 'complaint', 'maintenance', 'Water leakage near the 1st-floor washroom.', 'unresolved'],
 ].forEach(([s, type, category, description, status], i) => W.push(set('complaints', `cp_${i}`, {
@@ -258,7 +262,7 @@ A.forEach((a, i) => W.push(set('committee', `cm_${a.key}`, {
 // tasks
 [
   ['Prepare December menu feedback report', 'mess', 1, 'assigned'],
-  ['Inspect Hostel 2 water coolers', 'hostel', 2, 'in_progress'],
+  ['Inspect PATEL water coolers', 'hostel', 2, 'in_progress'],
   ['Collect laundry vendor invoices', 'laundry', 3, 'completed'],
   ['Fix common-room projector', 'maintenance', 4, 'pending_verification'],
   ['Design poster for HMC Town Hall', 'content', 5, 'assigned'],
@@ -302,14 +306,14 @@ HOSTELS.slice(0, 2).forEach(h => [1, 2].forEach(w => {
 
 // laundry
 const month = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
-W.push(set('laundry_groups', 'grp_A', { groupId: 'A', hostelIds: ['h1', 'h2'], hostelNames: ['Hostel 1', 'Hostel 2'], monthYear: month, createdAt: daysAgo(30).toISOString(), updatedAt: daysAgo(30).toISOString() }));
-W.push(set('laundry_groups', 'grp_B', { groupId: 'B', hostelIds: ['h3'], hostelNames: ['Girls Hostel'], monthYear: month, createdAt: daysAgo(30).toISOString(), updatedAt: daysAgo(30).toISOString() }));
+W.push(set('laundry_groups', 'grp_A', { groupId: 'A', hostelIds: ['h1', 'h2', 'h4'], hostelNames: ['TILAK', 'PATEL', 'AZAD'], monthYear: month, createdAt: daysAgo(30).toISOString(), updatedAt: daysAgo(30).toISOString() }));
+W.push(set('laundry_groups', 'grp_B', { groupId: 'B', hostelIds: ['h3'], hostelNames: ['ATRI'], monthYear: month, createdAt: daysAgo(30).toISOString(), updatedAt: daysAgo(30).toISOString() }));
 [[7, 'Delivered'], [0, 'Scheduled']].forEach(([ago, status], i) => {
   const d = daysAgo(ago);
   W.push(set('laundry_schedules', `ls_${i}`, {
-    groupId: 'A', groupName: 'A', hostelIds: ['h1', 'h2'], hostelNames: ['Hostel 1', 'Hostel 2'], hostelName: 'Group A (Hostel 1, Hostel 2)',
+    groupId: 'A', groupName: 'A', hostelIds: ['h1', 'h2', 'h4'], hostelNames: ['TILAK', 'PATEL', 'AZAD'], hostelName: 'Group A (TILAK, PATEL, AZAD)',
     collectionId: `LND-${dateStr(d).replace(/-/g, '')}-A`, date: dateStr(d), deliveryDate: dateStr(daysAgo(ago - 2)),
-    day: DAYS[(d.getDay() + 6) % 7], location: 'Hostel 1 Ground Floor Lobby', status,
+    day: DAYS[(d.getDay() + 6) % 7], location: 'TILAK Ground Floor Lobby', status,
     roomEntries: status === 'Delivered' ? S.map(s => ({ hostelName: s.hostelName, roomNo: s.roomNo, studentName: s.name, studentEmail: s.email, clothesCount: 12, weight: 3.5, status: 'Delivered' })) : [],
     createdAt: daysAgo(ago + 1).toISOString(), ...(status === 'Delivered' ? { deliveredAt: daysAgo(ago - 2).toISOString() } : {}),
   }));
@@ -339,7 +343,7 @@ W.push(set('event_permission_templates', 'tpl_sports', { name: 'Sports Event', p
 
 // chat (HMC Global room)
 W.push(set('chatrooms', 'global', { name: 'HMC Global', type: 'global', lastMessage: 'See you all at the town hall!', lastMessageTime: ts(daysAgo(0)), lastSender: 'Priyadarshini' }));
-[[1, 'Menu for December is live, please check.'], [2, 'Hostel 2 coolers serviced today.'], [6, 'Sports meet registrations are open!'], [0, 'See you all at the town hall!']]
+[[1, 'Menu for December is live, please check.'], [2, 'PATEL coolers serviced today.'], [6, 'Sports meet registrations are open!'], [0, 'See you all at the town hall!']]
   .forEach(([ai, content], i) => W.push(set('chatrooms__messages', `msg_${i}`, {
     content, senderUid: A[ai].uid, senderName: A[ai].name, senderUniqueId: A[ai].uniqueId, senderPicUrl: null,
     timestamp: ts(new Date(Date.now() - (4 - i) * 3600e3)), hasTags: false, targetUids: [],

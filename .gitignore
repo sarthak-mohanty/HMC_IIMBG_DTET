@@ -28,3 +28,4 @@ supabase/.temp/
 .idea/
 .claude/
 .netlify/
+supabase/.students.json

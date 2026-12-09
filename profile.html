@@ -220,6 +220,23 @@
           </div>
         </div>
 
+          <!-- Security -->
+          <div class="card hidden" id="security-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Security
+              </h3>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:var(--sp-4)">
+              Change the password you use to sign in.
+            </p>
+            <button class="btn btn-secondary" style="width:100%" onclick="openPasswordModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              Change Password
+            </button>
+          </div>
+
           <!-- Danger Zone -->
           <div class="card hidden" id="danger-zone-card" style="border-color:color-mix(in srgb, var(--brand-danger) 25%, transparent)">
             <div class="card-header">
@@ -242,6 +259,33 @@
       </div>
     </div>
   </main>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" id="password-modal">
+  <div class="modal" style="max-width:420px">
+    <h3 style="font-size:1.2rem;margin-bottom:var(--sp-2)">Change Password</h3>
+    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:var(--sp-5)">Enter your current password, then choose a new one (at least 8 characters).</p>
+    <form id="password-form" onsubmit="submitPasswordChange(event)" novalidate style="display:flex;flex-direction:column;gap:var(--sp-4)">
+      <div class="form-group">
+        <label class="form-label" for="pw-current">Current password</label>
+        <input type="password" id="pw-current" class="form-control" placeholder="Enter your current password" autocomplete="current-password" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pw-new">New password</label>
+        <input type="password" id="pw-new" class="form-control" placeholder="At least 8 characters" autocomplete="new-password" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pw-confirm">Confirm new password</label>
+        <input type="password" id="pw-confirm" class="form-control" placeholder="Type the new password again" autocomplete="new-password" required>
+      </div>
+      <div id="pw-error" class="hidden" role="alert" style="font-size:0.8rem;color:var(--brand-danger)"></div>
+      <div style="display:flex;gap:var(--sp-3)">
+        <button type="submit" class="btn btn-primary flex-1" id="pw-submit-btn">Update Password</button>
+        <button type="button" class="btn btn-secondary" onclick="closePasswordModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <!-- Delete Account Confirmation Modal -->
@@ -280,7 +324,7 @@
   import { getMemberByUid, updateMember } from './js/members.js';
   import { getTasksForUser } from './js/tasks.js';
   import { renderAvatar, avatarPlaceholder, calcAge, starsHTML, formatDate, showToast } from './js/utils.js';
-  import { reauthenticateWithCredential, EmailAuthProvider } from "./js/db/auth.js";
+  import { reauthenticateWithCredential, EmailAuthProvider, updatePassword } from "./js/db/auth.js";
   import { auth, db } from './js/db/config.js';
   import { doc, updateDoc } from './js/db/firestore.js';
 
@@ -311,6 +355,7 @@
 
       // Show edit profile for own profile (Admin full edit, Student DOB & mobile only)
       if (isOwnProfile) {
+        document.getElementById('security-card')?.classList.remove('hidden');
         if (currentUser.role === 'admin' || currentUser.role === 'student') {
           document.getElementById('edit-btn').classList.remove('hidden');
         }
@@ -595,6 +640,56 @@
     } catch (err) {
       console.error(err);
       showToast('Error saving profile: ' + err.message, 'error');
+    }
+  };
+
+  // Change password
+  const PW_FIELDS = ['pw-current', 'pw-new', 'pw-confirm'];
+  window.openPasswordModal = function() {
+    PW_FIELDS.forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('pw-error').classList.add('hidden');
+    document.getElementById('password-modal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('pw-current').focus(), 50);
+  };
+
+  window.closePasswordModal = function() {
+    document.getElementById('password-modal').classList.remove('show');
+    document.body.style.overflow = '';
+    PW_FIELDS.forEach(id => { document.getElementById(id).value = ''; });
+  };
+
+  window.submitPasswordChange = async function(e) {
+    e.preventDefault();
+    const [current, next, confirmPw] = PW_FIELDS.map(id => document.getElementById(id).value);
+    const errEl = document.getElementById('pw-error');
+    const btn   = document.getElementById('pw-submit-btn');
+    const fail  = msg => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+    errEl.classList.add('hidden');
+
+    if (!current || !next || !confirmPw) return fail('Please fill in all three fields.');
+    if (next.length < 8) return fail('The new password must be at least 8 characters.');
+    if (next !== confirmPw) return fail('The new passwords do not match.');
+    if (next === current) return fail('The new password must be different from your current one.');
+
+    btn.disabled = true;
+    btn.textContent = 'Updating…';
+    try {
+      const user = auth.currentUser;
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, current));
+      await updatePassword(auth.currentUser, next);
+      closePasswordModal();
+      showToast('Password updated. Use your new password next time you sign in.', 'success');
+    } catch (err) {
+      const code = err.code || '';
+      fail(code === 'auth/wrong-password' || code === 'auth/invalid-credential'
+        ? 'Your current password is incorrect.'
+        : code === 'auth/weak-password'
+          ? 'That password is too weak. Try a longer one.'
+          : (err.message || 'Could not update the password. Please try again.'));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Update Password';
     }
   };
 

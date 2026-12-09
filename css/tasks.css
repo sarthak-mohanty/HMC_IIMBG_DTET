@@ -288,3 +288,7 @@
   background: var(--grad-primary);
   transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Task Manager table: keep short values (deadline, status badge) on one line */
+.task-nowrap,
+.task-nowrap .badge { white-space: nowrap; }

@@ -62,6 +62,9 @@
           <select class="form-control" id="cat-filter" style="width:160px" onchange="renderTaskList()">
             <option value="">All Categories</option>
           </select>
+          <select class="form-control" id="assignee-filter" style="width:180px" onchange="renderTaskList()" aria-label="Filter by assignee">
+            <option value="">All Assignees</option>
+          </select>
           <div class="search-bar" style="width:200px">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" placeholder="Search…" id="task-search" oninput="renderTaskList()">
@@ -396,10 +399,32 @@
     document.getElementById('st-overdue').textContent = allTasks.filter(t => t.deadline && new Date(t.deadline) < now && t.status !== 'completed').length;
   }
 
+  // Rebuilds the "Assigned to" options from the loaded tasks, keeping the current choice.
+  function populateAssigneeFilter() {
+    const sel = document.getElementById('assignee-filter');
+    if (!sel) return;
+    const current = sel.value;
+    const people = new Map();
+    allTasks.forEach(t => {
+      if (t.assignedToUid && t.assignedToUid !== currentUser.uid && !people.has(t.assignedToUid)) {
+        people.set(t.assignedToUid, t.assignedToName || t.assignedToUniqueId || 'Unknown');
+      }
+    });
+    sel.innerHTML = '';
+    sel.add(new Option('All Assignees', ''));
+    sel.add(new Option('Assigned to me', currentUser.uid));
+    [...people].sort((a, b) => a[1].localeCompare(b[1]))
+      .forEach(([uid, name]) => sel.add(new Option(name, uid)));
+    sel.value = [...sel.options].some(o => o.value === current) ? current : '';
+  }
+
   window.renderTaskList = function() {
+    populateAssigneeFilter();
     const search  = document.getElementById('task-search').value.toLowerCase();
     const catFilt = document.getElementById('cat-filter').value;
+    const assFilt = document.getElementById('assignee-filter').value;
     let filtered  = allTasks;
+    if (assFilt) filtered = filtered.filter(t => t.assignedToUid === assFilt);
 
     if (activeFilter !== 'all') {
       if (activeFilter === 'assigned') {
@@ -487,8 +512,8 @@
             <div style="font-size:0.7rem;color:var(--text-muted)">${t.assignedToUniqueId || ''}</div>
           </td>
           <td style="font-size:0.82rem;color:var(--text-muted)">${formatDate(t.assignedDate)}</td>
-          <td class="${dlClass}" style="font-size:0.82rem">${t.deadline || '—'}</td>
-          <td><span class="badge badge-${stColor[t.status] || 'muted'}">${t.status?.replace('_',' ')}</span></td>
+          <td class="task-nowrap ${dlClass}" style="font-size:0.82rem">${t.deadline || '—'}</td>
+          <td class="task-nowrap"><span class="badge badge-${stColor[t.status] || 'muted'}">${(t.status || '').replace(/_/g,' ')}</span></td>
           <td>${t.qualityRating ? starsHTML(t.qualityRating) : '<span style="color:var(--text-muted);font-size:0.78rem">—</span>'}</td>
           <td>
             <div style="display:flex;gap:var(--sp-1);align-items:center">
