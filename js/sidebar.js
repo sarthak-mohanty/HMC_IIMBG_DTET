@@ -265,7 +265,7 @@ export function renderSidebar(activePage = '') {
         <div class="sidebar-user-name" id="sidebar-user-name">Loading…</div>
         <div class="sidebar-user-id"  id="sidebar-user-id"></div>
       </div>
-      <button class="btn-icon" onclick="import('/js/auth.js').then(m=>m.logoutUser())" title="Logout">
+      <button type="button" class="btn-icon" data-action="logout" title="Logout" aria-label="Logout">
         ${icon('log-out')}
       </button>
     </div>
@@ -357,6 +357,21 @@ document.addEventListener('click', (e) => {
       if (sb) sb.classList.remove('open');
       if (backdrop) backdrop.style.display = 'none';
     }
+  }
+});
+
+// Logout. Handled here instead of an inline onclick: an import() inside an HTML
+// attribute isn't bundled by Vite, so it 404s on the built site.
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('[data-action="logout"]');
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const { logoutUser } = await import('./auth.js');
+    await logoutUser();
+  } catch (err) {
+    console.error('Logout failed:', err);
+    btn.disabled = false;
   }
 });
 
